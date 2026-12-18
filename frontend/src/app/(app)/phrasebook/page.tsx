@@ -17,10 +17,11 @@ import { TargetLanguageText } from '@/components/TargetLanguageText'
 import { useAuthStore } from '@/store/auth'
 
 const CEFR_LEVELS: CEFRLevel[] = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
-const REGISTERS: Register[] = ['formal', 'neutral', 'informal']
+const REGISTERS: Register[] = ['formal', 'semi-formal', 'neutral', 'informal']
 
 const REGISTER_COLORS: Record<string, string> = {
   formal: 'text-blue-600 dark:text-blue-400',
+  'semi-formal': 'text-emerald-600 dark:text-emerald-400',
   neutral: 'text-fl-muted-2',
   informal: 'text-amber-600 dark:text-amber-400',
 }

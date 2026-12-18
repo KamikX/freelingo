@@ -72,7 +72,7 @@ describe('LanguagePreference', () => {
           .getAllByRole('option')
           .map((option) => option.getAttribute('value'))
       ).toEqual(
-        'cs da de en es fi fr hr it ja ko nl pl pt ro ru sv tr zh-Hans zh-Hant'.split(
+        'cs da de en es fi fr hr it ja ko nl pl pt ro ru sk sv tr zh-Hans zh-Hant'.split(
           ' '
         )
       )
@@ -80,7 +80,7 @@ describe('LanguagePreference', () => {
     }
   )
 
-  it.each(['zh-Hans', 'zh-Hant', 'ja', 'ko', 'cs'])(
+  it.each(['zh-Hans', 'zh-Hant', 'ja', 'ko', 'cs', 'sk'])(
     'saves only native language %s, leaving cookies and the latest profile intact',
     async (native) => {
       const finish = pendingResponse()
@@ -116,7 +116,7 @@ describe('LanguagePreference', () => {
     }
   )
 
-  it.each(['zh-Hant', 'ja', 'ko', 'cs', 'fi', 'en'])(
+  it.each(['zh-Hant', 'ja', 'ko', 'cs', 'sk', 'fi', 'en'])(
     'applies %s after confirmation and refreshes only when the rendered locale changes',
     async (locale) => {
       const finish = pendingResponse()

@@ -22,6 +22,7 @@ import pl from '../../../messages/pl.json'
 import pt from '../../../messages/pt.json'
 import ro from '../../../messages/ro.json'
 import ru from '../../../messages/ru.json'
+import sk from '../../../messages/sk.json'
 import sv from '../../../messages/sv.json'
 import tr from '../../../messages/tr.json'
 import zhHans from '../../../messages/zh-Hans.json'
@@ -58,6 +59,7 @@ const catalogs = {
   pt,
   ro,
   ru,
+  sk,
   sv,
   tr,
   'zh-Hans': zhHans,
@@ -82,6 +84,7 @@ const spanishSubtitles: Record<Locale, string> = {
   pt: 'Idioma: espanhol. Para que você quer usá-lo? Selecione todos os objetivos que se aplicam.',
   ro: 'Limbă: spaniolă. Pentru ce vrei să o folosești? Selectează toate obiectivele care ți se potrivesc.',
   ru: 'Язык: испанский. Для чего ты хочешь его использовать? Выбери все подходящие цели.',
+  sk: 'Jazyk: Španielčina. Na čo ho chcete používať? Vyberte všetko, čo platí.',
   sv: 'Språk: Spanska. Vad vill du använda det till? Välj alla som passar.',
   tr: 'Dil: İspanyolca. Bu dili ne için kullanmak istiyorsunuz? Uygun olanların hepsini seçin.',
   'zh-Hans': '你选择了西班牙语。你想用它做什么？可多选。',

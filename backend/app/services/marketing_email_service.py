@@ -40,6 +40,7 @@ _FOOTER = {
     "pt": "Pode deixar de receber estes e-mails nas definições da sua conta.",
     "ro": "Poți dezactiva aceste e-mailuri din setările contului.",
     "ru": "От этих писем можно отписаться в настройках аккаунта.",
+    "sk": "Tieto e-maily môžete odhlásiť v nastaveniach účtu.",
     "sv": "Du kan avsluta prenumerationen på dessa mejl i dina kontoinställningar.",
     "tr": "Bu e-postaları hesap ayarlarından devre dışı bırakabilirsin.",
     "zh-Hans": "你可以在账号设置中取消订阅这些邮件。",

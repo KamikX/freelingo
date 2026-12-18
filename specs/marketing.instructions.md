@@ -9,9 +9,9 @@ applyTo: "backend/app/routers/admin_marketing*.py, backend/app/services/marketin
 
 Admin → Marketing accepts a subject and plain-text body in an explicitly selected source
 language. The subject is one line, up to 160 characters; the body allows 5,000 characters,
-including line breaks. The twenty campaign languages are account languages, independent of study plans.
-Translation preserves the validated source and prepares the other nineteen versions for review.
-Changing the original invalidates its translations. All twenty versions must be present before
+including line breaks. The twenty-one campaign languages are account languages, independent of study plans.
+Translation preserves the validated source and prepares the other twenty versions for review.
+Changing the original invalidates its translations. All twenty-one versions must be present before
 preparing a campaign. The preview renders the selected language with the same HTML template as
 the individual email. Editorial text is escaped; only HTTPS links are made clickable. The localized
 footer links directly to the email preference in Account and privacy (`/settings/account#privacy`).

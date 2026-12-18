@@ -477,3 +477,5 @@ def test_practice_title_fits_storage_and_has_localized_prefix(locale):
         assert title == "연습: " + "A" * 196
     if locale == "cs":
         assert title == "Procvičování: " + "A" * 186
+    if locale == "sk":
+        assert title == "Cvičenie: " + "A" * 190

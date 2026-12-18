@@ -117,7 +117,7 @@ describe('admin marketing', () => {
     }
   })
 
-  it('requires twenty current translations, previews the edited locale in a sandbox and invalidates changes to the source', async () => {
+  it('requires twenty-one current translations, previews the edited locale in a sandbox and invalidates changes to the source', async () => {
     const incomplete = { ...translations }
     delete incomplete.cs
     fetchMarketing

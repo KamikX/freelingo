@@ -15,6 +15,7 @@ vi.mock('@/lib/api', () => ({ apiFetch: api }))
 
 const summaries: Record<string, string> = {
   cs: 'Naučte se běžné pozdravy.',
+  sk: 'Naučte sa bežné pozdravy.',
   'zh-Hant': '學習日常問候。',
   ja: '日常の挨拶を学びましょう。',
   ko: '일상에서 쓰는 인사말을 배워 보세요.',
@@ -193,7 +194,7 @@ describe.each([
       ).toHaveAttribute('lang', 'es')
     })
 
-    it.each(['zh-Hant', 'ja', 'ko', 'cs'])(
+    it.each(['zh-Hant', 'ja', 'ko', 'cs', 'sk'])(
       'marks confirmed %s native help without relabelling study examples',
       async (language) => {
         await showHelp(language, language)
@@ -223,6 +224,7 @@ describe.each([
       [undefined, 'zh-Hant'],
       ['ko-KR', 'ko'],
       ['cs-CZ', 'cs'],
+      ['sk-SK', 'sk'],
     ] as const)(
       'rejects response language %s for native %s and offers manual recovery',
       async (responseLanguage, nativeLanguage) => {

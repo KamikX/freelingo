@@ -1396,6 +1396,7 @@
     "all": "全部",
     "allRegisters": "所有語體",
     "formal": "正式",
+    "semi-formal": "半正式",
     "neutral": "中性",
     "informal": "非正式",
     "copied": "已複製！",
@@ -1707,7 +1708,8 @@
         "zh-Hant": "繁體中文",
         "ja": "日語",
         "ko": "韓語",
-        "cs": "捷克語"
+        "cs": "捷克語",
+        "sk": "斯洛伐克語"
       }
     }
   },
@@ -1946,7 +1948,8 @@
     "lessonsLabel": "課程",
     "flashcardsLabel": "字卡",
     "viewDetails": "查看詳情",
-    "supportedLanguages": "可選語言"
+    "supportedLanguages": "可選語言",
+    "sk": "斯洛伐克語"
   },
   "targetLanguages": {
     "ro-RO": "羅馬尼亞語（羅馬尼亞）",

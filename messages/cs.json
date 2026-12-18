@@ -1396,6 +1396,7 @@
     "all": "Vše",
     "allRegisters": "Všechny styly",
     "formal": "Formální",
+    "semi-formal": "Polouformální",
     "neutral": "Neutrální",
     "informal": "Neformální",
     "copied": "Zkopírováno!",
@@ -1707,7 +1708,8 @@
         "zh-Hant": "Čínština (tradiční písmo)",
         "ja": "Japonština",
         "ko": "Korejština",
-        "cs": "Čeština"
+        "cs": "Čeština",
+        "sk": "Slovenčina"
       }
     }
   },
@@ -1946,7 +1948,8 @@
     "lessonsLabel": "Lekce",
     "flashcardsLabel": "Kartičky",
     "viewDetails": "Zobrazit podrobnosti",
-    "supportedLanguages": "Dostupné jazyky"
+    "supportedLanguages": "Dostupné jazyky",
+    "sk": "Slovenčina"
   },
   "targetLanguages": {
     "ro-RO": "Rumunština (Rumunsko)",

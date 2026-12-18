@@ -2,6 +2,7 @@
 
 _SPEECH_LANGUAGES = {
     "cs": "Czech from Czechia",
+    "sk": "Slovak from Slovakia",
     "en": "British English",
     "en-US": "American English",
     "es": "Spanish from Spain",
@@ -32,6 +33,11 @@ _PRONUNCIATION_GUIDANCE = {
         "phrases, place stress on a preceding monosyllabic preposition where appropriate. "
         "Preserve ř, palatal consonants, syllabic r and l, natural voicing assimilation and final "
         "devoicing. Keep Czech vowel quality and phrasing rather than English reductions."
+    ),
+    "sk": (
+        "Use native Slovak vowel length, diphthongs ô, ia, ie and iu, and the soft consonants "
+        "ľ, ĺ, ŕ, ď, ť and ň. Keep natural first-syllable stress, voicing assimilation and final "
+        "devoicing, and preserve Slovak vowel quality and phrasing rather than English reductions."
     ),
     "en": "Use contemporary British vowel sounds and natural connected speech, without theatrical diction.",
     "en-US": "Use natural American vowels, rhotic r, and conversational connected speech.",

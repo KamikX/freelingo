@@ -223,6 +223,7 @@ async def test_regression_reuses_concurrent_cache_repair_before_lock(help_case, 
             "Standard Korean from South Korea",
         ),
         ("cs", "V textu se píše, že Anna jela domů vlakem.", "Standard Czech from Czechia"),
+        ("sk", "V texte sa píše, že Anna išla domov vlakom.", "Standard Slovak from Slovakia"),
     ],
 )
 async def test_native_language_and_source_changes_invalidate_help(

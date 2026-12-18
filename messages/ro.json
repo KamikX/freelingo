@@ -1396,6 +1396,7 @@
     "all": "Toate",
     "allRegisters": "Toate registrele",
     "formal": "Formal",
+    "semi-formal": "Semiformal",
     "neutral": "Neutru",
     "informal": "Informal",
     "copied": "Copiat!",
@@ -1661,7 +1662,8 @@
         "zh-Hant": "Chineză tradițională",
         "ja": "Japoneză",
         "ko": "Coreeană",
-        "cs": "Cehă"
+        "cs": "Cehă",
+        "sk": "Slovacă"
       }
     }
   },
@@ -1946,7 +1948,8 @@
     "lessonsLabel": "Lecții",
     "flashcardsLabel": "Flashcard-uri",
     "viewDetails": "Vezi detalii",
-    "supportedLanguages": "Limbi disponibile"
+    "supportedLanguages": "Limbi disponibile",
+    "sk": "Slovacă"
   },
   "targetLanguages": {
     "ro-RO": "Română (România)",

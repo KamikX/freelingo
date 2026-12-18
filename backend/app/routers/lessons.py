@@ -68,6 +68,13 @@ LESSON_HELP_TIMEOUT_SECONDS = 20.0
 
 
 _ANSWER_FEEDBACK: dict[str, dict[str, str]] = {
+    "sk": {
+        "correct": "Správne!",
+        "correct_answer": "Správna odpoveď: {answer}",
+        "free_write_unavailable": "Odpoveď na voľnú otázku sa teraz nedá vyhodnotiť.",
+        "good_pronunciation": "Výborná výslovnosť!",
+        "target_phrase": "Text na prečítanie: {answer}",
+    },
     "cs": {
         "correct": "Správně!",
         "correct_answer": "Správná odpověď: {answer}",

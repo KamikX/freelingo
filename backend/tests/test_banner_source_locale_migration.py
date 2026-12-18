@@ -49,11 +49,13 @@ async def test_banner_locale_migration_preserves_data_and_refuses_incompatible_d
             "UPDATE dashboard_banners SET source_locale = 'ja'",
             "UPDATE dashboard_banners SET source_locale = 'ko'",
             "UPDATE dashboard_banners SET source_locale = 'cs'",
+            "UPDATE dashboard_banners SET source_locale = 'sk'",
             """UPDATE dashboard_banners SET translations = '{"en": {}, "zh-Hans": {}}'""",
             """UPDATE dashboard_banners SET translations = '{"en": {}, "zh-Hant": {}}'""",
             """UPDATE dashboard_banners SET translations = '{"en": {}, "ja": {}}'""",
             """UPDATE dashboard_banners SET translations = '{"en": {}, "ko": {}}'""",
             """UPDATE dashboard_banners SET translations = '{"en": {}, "cs": {}}'""",
+            """UPDATE dashboard_banners SET translations = '{"en": {}, "sk": {}}'""",
         ):
             with pytest.raises(DBAPIError, match="legacy-compatible dashboard banner"):
                 with connection.begin_nested():

@@ -81,6 +81,8 @@ async def test_realtime_skips_blank_text(service, realtime):
         ("da-DK", "Danish from Denmark"),
         ("cs", "Czech from Czechia"),
         ("cs-CZ", "Czech from Czechia"),
+        ("sk", "Slovak from Slovakia"),
+        ("sk-SK", "Slovak from Slovakia"),
         ("fi", "Finnish from Finland"),
         ("fi-FI", "Finnish from Finland"),
         ("hr", "Croatian from Croatia"),

@@ -48,6 +48,7 @@ async def test_list_users_unauthenticated(client):
         ("es", "ko-KR"),
         ("cs", "en-GB"),
         ("es", "cs-CZ"),
+        ("sk", "en-GB"),
     ],
 )
 async def test_create_user_as_admin(
@@ -85,7 +86,9 @@ async def test_create_user_as_admin(
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("target_language", ["zh-Hans", "zh-Hant", "zh-cn", "en", "ja", "ko", "cs"])
+@pytest.mark.parametrize(
+    "target_language", ["zh-Hans", "zh-Hant", "zh-cn", "en", "ja", "ko", "cs", "sk"]
+)
 async def test_create_user_invalid_target_is_rejected_before_persistence(
     client, admin_user, db_session, target_language
 ):

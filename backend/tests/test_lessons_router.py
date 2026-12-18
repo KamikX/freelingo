@@ -945,6 +945,7 @@ async def test_answer_fill_blank_llm_fallback_correct(client, test_user, db_sess
         ("ja", "ja", "正解は「Her」です。"),
         ("ko", "ko", "정답: Her"),
         ("cs", "cs", "Správná odpověď: Her"),
+        ("sk", "sk", "Správna odpoveď: Her"),
         ("xx", "en", "The correct answer is: Her"),
     ],
 )

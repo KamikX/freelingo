@@ -1396,6 +1396,7 @@
     "all": "Kaikki",
     "allRegisters": "Kaikki tyylit",
     "formal": "Muodollinen",
+    "semi-formal": "Puolimuodollinen",
     "neutral": "Neutraali",
     "informal": "Epämuodollinen",
     "copied": "Kopioitu!",
@@ -1707,7 +1708,8 @@
         "zh-Hant": "Kiina (perinteinen)",
         "ja": "Japani",
         "ko": "Korea",
-        "cs": "Tšekki"
+        "cs": "Tšekki",
+        "sk": "Slovakki"
       }
     }
   },
@@ -1946,7 +1948,8 @@
     "lessonsLabel": "Oppitunnit",
     "flashcardsLabel": "Muistikortit",
     "viewDetails": "Näytä tiedot",
-    "supportedLanguages": "Saatavilla olevat kielet"
+    "supportedLanguages": "Saatavilla olevat kielet",
+    "sk": "Slovakki"
   },
   "targetLanguages": {
     "ro-RO": "Romania (Romania)",

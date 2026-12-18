@@ -1396,6 +1396,7 @@
     "all": "Alla",
     "allRegisters": "Alla stilnivåer",
     "formal": "Formell",
+    "semi-formal": "Halvformell",
     "neutral": "Neutral",
     "informal": "Informell",
     "copied": "Kopierat!",
@@ -1707,7 +1708,8 @@
         "zh-Hant": "Kinesiska (traditionell)",
         "ja": "Japanska",
         "ko": "Koreanska",
-        "cs": "Tjeckiska"
+        "cs": "Tjeckiska",
+        "sk": "Slovakiska"
       }
     }
   },
@@ -1946,7 +1948,8 @@
     "lessonsLabel": "Lektioner",
     "flashcardsLabel": "Gloskort",
     "viewDetails": "Visa detaljer",
-    "supportedLanguages": "Tillgängliga språk"
+    "supportedLanguages": "Tillgängliga språk",
+    "sk": "Slovakiska"
   },
   "targetLanguages": {
     "ro-RO": "Rumänska (Rumänien)",

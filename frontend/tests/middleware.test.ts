@@ -128,6 +128,8 @@ describe('middleware', () => {
       ['fr-CA;q=0.8,cs-CZ;q=0.8', 'fr'],
       ['cs-CZ;q=0.6,fr-CA;q=0.9', 'fr'],
       ['cs-CZ;q=0', 'en'],
+      ['sk-SK,fr-CA;q=0.8', 'sk'],
+      ['sk-SK;q=0', 'en'],
       ['ja-JP,fr-CA;q=0.8', 'ja'],
       ['ja-JP;q=0.6,fr-CA;q=0.9', 'fr'],
       ['ja-JP;q=0', 'en'],
@@ -157,7 +159,7 @@ describe('middleware', () => {
       }
     )
 
-    it.each(['en', 'zh-Hant', 'ja', 'ko', 'cs'])(
+    it.each(['en', 'zh-Hant', 'ja', 'ko', 'cs', 'sk'])(
       'forwards an explicit %s cookie ahead of browser preferences',
       (locale) => {
         const req = createRequest('/login', {
@@ -170,7 +172,7 @@ describe('middleware', () => {
       }
     )
 
-    it.each(['ja-JP', 'ko-KR', 'KO', 'cs-CZ', 'CS'])(
+    it.each(['ja-JP', 'ko-KR', 'KO', 'cs-CZ', 'CS', 'sk-SK', 'SK'])(
       'ignores the noncanonical UI cookie %s',
       (locale) => {
         const req = createRequest('/login', {

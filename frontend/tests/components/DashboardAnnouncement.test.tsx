@@ -115,7 +115,7 @@ describe('DashboardAnnouncement', () => {
     ).toBeNull()
   })
 
-  it.each(['zh-Hans', 'zh-Hant', 'ja', 'ko', 'cs'])(
+  it.each(['zh-Hans', 'zh-Hant', 'ja', 'ko', 'cs', 'sk'])(
     'shows the English text of a legacy announcement in the %s interface',
     (locale) => {
       currentLocale.value = locale
@@ -148,6 +148,7 @@ describe('DashboardAnnouncement', () => {
     ['ja', 'お知らせ'],
     ['ko', '공지사항'],
     ['cs', 'Oznámení'],
+    ['sk', 'Oznámenie'],
   ])('prefers the exact %s text to other translations', (locale, title) => {
     currentLocale.value = locale
     useConfigStore.setState({
@@ -161,6 +162,11 @@ describe('DashboardAnnouncement', () => {
           ko: { title: '공지사항', subtitle: '오늘', description: '상세 내용' },
           cs: {
             title: 'Oznámení',
+            subtitle: 'Dnes',
+            description: 'Podrobnosti',
+          },
+          sk: {
+            title: 'Oznámenie',
             subtitle: 'Dnes',
             description: 'Podrobnosti',
           },

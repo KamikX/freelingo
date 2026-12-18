@@ -1396,6 +1396,7 @@
     "all": "すべて",
     "allRegisters": "すべての言葉遣い",
     "formal": "フォーマル",
+    "semi-formal": "ややフォーマル",
     "neutral": "標準",
     "informal": "カジュアル",
     "copied": "コピーしました",
@@ -1707,7 +1708,8 @@
         "zh-Hant": "中国語（繁体字）",
         "ja": "日本語",
         "ko": "韓国語",
-        "cs": "チェコ語"
+        "cs": "チェコ語",
+        "sk": "スロバキア語"
       }
     }
   },
@@ -1946,7 +1948,8 @@
     "lessonsLabel": "レッスン",
     "flashcardsLabel": "フラッシュカード",
     "viewDetails": "詳細を見る",
-    "supportedLanguages": "学習できる言語"
+    "supportedLanguages": "学習できる言語",
+    "sk": "スロバキア語"
   },
   "targetLanguages": {
     "ro-RO": "ルーマニア語（ルーマニア）",

@@ -207,7 +207,7 @@ describe('admin page query params', () => {
     )
     const native = within(screen.getByLabelText('fieldNativeLanguage'))
     const target = within(screen.getByLabelText('fieldTargetLanguage'))
-    for (const code of ['zh-Hans', 'zh-Hant', 'ja', 'ko', 'cs']) {
+    for (const code of ['zh-Hans', 'zh-Hant', 'ja', 'ko', 'cs', 'sk']) {
       expect(native.getByRole('option', { name: code })).toHaveValue(code)
       expect(target.queryByRole('option', { name: code })).toBeNull()
     }

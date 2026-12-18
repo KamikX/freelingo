@@ -6,7 +6,27 @@ from unittest.mock import AsyncMock, Mock
 
 import pytest
 
+from typing import get_args
+
+from app.data._types import Register
+from app.data.phrasebook import get_phrasebook_categories
 from app.schemas.auth import SUPPORTED_TARGET_LANGUAGES
+
+
+def test_phrasebook_registers_use_supported_values_and_cover_semi_formal():
+    registers = get_args(Register)
+    assert set(registers) == {"formal", "semi-formal", "neutral", "informal"}
+    for language in sorted(SUPPORTED_TARGET_LANGUAGES):
+        for category in get_phrasebook_categories(language):
+            for phrase in category.phrases:
+                assert phrase.register in registers, (language, category.id, phrase.text)
+    for language in ("en-US", "pt-PT"):
+        values = {
+            phrase.register
+            for category in get_phrasebook_categories(language)
+            for phrase in category.phrases
+        }
+        assert "semi-formal" in values
 
 
 class FakePhrasebookNativeHelpLLM:

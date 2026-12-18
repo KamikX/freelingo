@@ -26,6 +26,7 @@ DashboardBannerLocale = Literal[
     "ja",
     "ko",
     "cs",
+    "sk",
 ]
 
 
@@ -68,6 +69,7 @@ class DashboardBannerStoredTranslations(BaseModel):
     ja: DashboardBannerTranslation | None = None
     ko: DashboardBannerTranslation | None = None
     cs: DashboardBannerTranslation | None = None
+    sk: DashboardBannerTranslation | None = None
 
 
 class DashboardBannerTranslations(DashboardBannerStoredTranslations):
@@ -81,6 +83,7 @@ class DashboardBannerTranslations(DashboardBannerStoredTranslations):
     ja: DashboardBannerTranslation
     ko: DashboardBannerTranslation
     cs: DashboardBannerTranslation
+    sk: DashboardBannerTranslation
 
 
 class DashboardBannerTranslateRequest(DashboardBannerTranslation):

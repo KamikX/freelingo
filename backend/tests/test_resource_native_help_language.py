@@ -53,6 +53,8 @@ async def test_native_help_language_after_external_profile_update(
             return schema(summary="학습 요점", **content)
         if "standard czech from czechia" in native_name:
             return schema(summary="Co si zapamatovat", **content)
+        if "standard slovak from slovakia" in native_name:
+            return schema(summary="Čo si zapamätať", **content)
         if "traditional" in native_name:
             return schema(summary="學習要點", **content)
         assert "simplified" in native_name
@@ -66,6 +68,7 @@ async def test_native_help_language_after_external_profile_update(
         ("ja", "学習のポイント"),
         ("ko", "학습 요점"),
         ("cs", "Co si zapamatovat"),
+        ("sk", "Čo si zapamätať"),
         ("zh-Hans", "学习要点"),
     ):
         updated = await client.patch(
@@ -94,4 +97,4 @@ async def test_native_help_language_after_external_profile_update(
     assert waited.status_code == 200
     assert waited.json() == expected
     assert reads == 2
-    assert generator.await_count == 5
+    assert generator.await_count == 6

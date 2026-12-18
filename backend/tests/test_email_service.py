@@ -105,15 +105,15 @@ async def test_email_declares_the_language_of_its_rendered_content(
     )
     assert message.subject.startswith(prefix)
     assert "<小林>" not in message.body
-    if expected_locale == "cs" and "greeting" in strings:
-        assert "Dobrý den," in message.body
+    if expected_locale in {"cs", "sk"} and "greeting" in strings:
+        assert ("Dobrý den," if expected_locale == "cs" else "Dobrý deň,") in message.body
         assert "小林" not in message.body
     else:
         assert "&lt;小林&gt;" in message.body
     assert "{{" not in message.body
 
 
-@pytest.mark.parametrize("locale", ["zh-Hans", "zh-Hant", "ja", "ko", "cs"])
+@pytest.mark.parametrize("locale", ["zh-Hans", "zh-Hant", "ja", "ko", "cs", "sk"])
 async def test_missing_translation_uses_the_fallback_language_in_the_document(monkeypatch, locale):
     dispatch = AsyncMock()
     monkeypatch.setattr(email_service.settings, "EMAIL_ENABLED", True)

@@ -19,7 +19,7 @@ export type GrammarCategory =
   | 'Phrasal Verbs'
   | 'Advanced'
 
-export type Register = 'formal' | 'neutral' | 'informal'
+export type Register = 'formal' | 'semi-formal' | 'neutral' | 'informal'
 
 export type Skill = 'grammar' | 'vocabulary' | 'reading'
 

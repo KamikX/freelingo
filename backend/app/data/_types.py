@@ -80,7 +80,7 @@ class VocabularySet:
     words: list[VocabularyEntry]
 
 
-Register = Literal["formal", "neutral", "informal"]
+Register = Literal["formal", "semi-formal", "neutral", "informal"]
 
 
 @dataclass

@@ -8,6 +8,7 @@ import {
 describe.each([
   { code: 'ko', browserTags: ['KO', 'ko-KR', 'ko-KP'] },
   { code: 'cs', browserTags: ['CS', 'cs-CZ', 'CS_cz'] },
+  { code: 'sk', browserTags: ['SK', 'sk-SK', 'SK_sk'] },
 ])('$code language codes', ({ code, browserTags }) => {
   it('only registers the canonical account code, independently of browser tags', () => {
     expect(NATIVE_LANGUAGES).toContain(code)

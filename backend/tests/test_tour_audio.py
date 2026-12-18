@@ -37,6 +37,7 @@ async def test_narration_requires_authentication(client, tour_service):
         ("ja", "Linguと一緒に練習しましょう。"),
         ("ko", "Lingu와 함께 연습해 보세요."),
         ("cs", "Procvičte si výslovnost."),
+        ("sk", "Precvičte si výslovnosť."),
     ],
 )
 async def test_client_text_interface_language_and_voice_are_cached(
@@ -65,6 +66,8 @@ async def test_client_text_interface_language_and_voice_are_cached(
         ("KO/step1", None, 404),
         ("cs-CZ/step1", None, 404),
         ("CS/step1", None, 404),
+        ("sk-SK/step1", None, 404),
+        ("SK/step1", None, 404),
         ("es/step8", None, 404),
         ("es/step1", "unknown", 400),
     ],
@@ -105,7 +108,7 @@ async def test_cache_identity_covers_effective_settings_and_text(tour_service):
 
 
 async def test_tour_caches_same_text_separately_for_each_locale(tour_service):
-    locales = ("zh-Hans", "zh-Hant", "ja", "ko", "cs")
+    locales = ("zh-Hans", "zh-Hant", "ja", "ko", "cs", "sk")
     paths = [
         await get_tour_audio(tour_service, locale=locale, text="日本", voice=None)
         for locale in locales

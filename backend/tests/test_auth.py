@@ -21,11 +21,13 @@ UNSUPPORTED_PREFERENCE_CODES = [
     "cs-SK",
     "CS",
     "cz",
+    "sk-SK",
+    "SK",
 ]
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("native_language", ["es", "zh-Hans", "zh-Hant", "ja", "ko", "cs"])
+@pytest.mark.parametrize("native_language", ["es", "zh-Hans", "zh-Hant", "ja", "ko", "cs", "sk"])
 async def test_register_success(client, native_language):
     response = await client.post(
         "/api/auth/register",
@@ -796,6 +798,19 @@ async def test_patch_me_accepts_croatian_ui_locale_and_native_language(client, t
 
 
 @pytest.mark.asyncio
+async def test_patch_me_accepts_slovak_ui_locale_and_native_language(client, test_user):
+    _, headers = test_user
+    response = await client.patch(
+        "/api/auth/me",
+        headers=headers,
+        json={"ui_locale": "sk", "native_language": "sk"},
+    )
+    assert response.status_code == 200
+    assert response.json()["ui_locale"] == "sk"
+    assert response.json()["native_language"] == "sk"
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize(
     "ui,native",
     [
@@ -807,6 +822,9 @@ async def test_patch_me_accepts_croatian_ui_locale_and_native_language(client, t
         ("ja", "ko"),
         ("cs", "ko"),
         ("ko", "cs"),
+        ("sk", "ko"),
+        ("ko", "sk"),
+        ("sk", "cs"),
     ],
 )
 async def test_patch_me_persists_language_preferences_independently(client, test_user, ui, native):

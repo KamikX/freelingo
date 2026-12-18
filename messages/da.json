@@ -1396,6 +1396,7 @@
     "all": "Alle",
     "allRegisters": "Alle stilniveauer",
     "formal": "Formelt",
+    "semi-formal": "Halvformelt",
     "neutral": "Neutralt",
     "informal": "Uformelt",
     "copied": "Kopieret!",
@@ -1707,7 +1708,8 @@
         "zh-Hant": "Kinesisk (traditionelt)",
         "ja": "Japansk",
         "ko": "Koreansk",
-        "cs": "Tjekkisk"
+        "cs": "Tjekkisk",
+        "sk": "Slovakisk"
       }
     }
   },
@@ -1946,7 +1948,8 @@
     "lessonsLabel": "Lektioner",
     "flashcardsLabel": "Flashcards",
     "viewDetails": "Se detaljer",
-    "supportedLanguages": "Tilgængelige sprog"
+    "supportedLanguages": "Tilgængelige sprog",
+    "sk": "Slovakisk"
   },
   "targetLanguages": {
     "ro-RO": "Rumænsk (Rumænien)",

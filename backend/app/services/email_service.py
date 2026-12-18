@@ -42,6 +42,17 @@ def _get_mail_config() -> ConnectionConfig:
 
 
 _VERIFY_I18N: dict[str, dict[str, str]] = {
+    "sk": {
+        "greeting": "Dobrý deň,",
+        "subject": "Overte si e-mailovú adresu pre FreeLingo",
+        "body": (
+            "Ďakujeme za registráciu na FreeLingo.<br />Svoju e-mailovú adresu overíte "
+            "kliknutím na tlačidlo nižšie. Odkaz platí <strong>24 hodín</strong>."
+        ),
+        "button": "Overiť e-mailovú adresu",
+        "link_fallback": "Ak tlačidlo nefunguje, skopírujte tento odkaz do prehliadača:",
+        "footer": "Ak ste si účet nevytvorili, môžete tento e-mail ignorovať.",
+    },
     "cs": {
         "greeting": "Dobrý den,",
         "subject": "Ověřte svou e-mailovou adresu pro FreeLingo",
@@ -208,6 +219,18 @@ _VERIFY_I18N: dict[str, dict[str, str]] = {
 }
 
 _RESET_I18N: dict[str, dict[str, str]] = {
+    "sk": {
+        "greeting": "Dobrý deň,",
+        "subject": "Obnovenie hesla k účtu FreeLingo",
+        "body": (
+            "Dostali sme žiadosť o obnovenie hesla k vášmu účtu FreeLingo.<br />"
+            "Kliknutím na tlačidlo nižšie si nastavíte nové heslo. "
+            "Odkaz platí <strong>1 hodinu</strong>."
+        ),
+        "button": "Nastaviť nové heslo",
+        "link_fallback": "Ak tlačidlo nefunguje, skopírujte tento odkaz do prehliadača:",
+        "footer": "Ak ste o obnovenie hesla nežiadali, môžete tento e-mail ignorovať.",
+    },
     "cs": {
         "greeting": "Dobrý den,",
         "subject": "Obnovení hesla k účtu FreeLingo",
@@ -375,6 +398,22 @@ _RESET_I18N: dict[str, dict[str, str]] = {
 }
 
 _WELCOME_I18N: dict[str, dict[str, str]] = {
+    "sk": {
+        "subject": "Vitajte vo FreeLingo!",
+        "greeting": "Dobrý deň,",
+        "body": "Váš účet je pripravený. Ako začať?",
+        "step1": (
+            "Vyskúšajte si <strong>rozraďovací test</strong>. Zistíte svoju úroveň (A1–C2), "
+            "čo už zvládnete a na čo sa ešte zamerať."
+        ),
+        "step2": (
+            "Vytvorte si <strong>študijný plán</strong>. Rozvrhne vám učivo po týždňoch "
+            "podľa vašej úrovne a vašich cieľov."
+        ),
+        "step3": "Dokončite prvú dennú lekciu a odštartujte svoju sériu dní učenia.",
+        "button": "Prejsť na môj prehľad",
+        "footer": "Nech vás učenie baví!",
+    },
     "cs": {
         "subject": "Vítejte ve FreeLingo!",
         "greeting": "Dobrý den,",
@@ -585,6 +624,15 @@ _WELCOME_I18N: dict[str, dict[str, str]] = {
 
 
 _DELETION_I18N: dict[str, dict[str, str]] = {
+    "sk": {
+        "subject": "Váš účet FreeLingo bol vymazaný",
+        "greeting": "Dobrý deň,",
+        "body": (
+            "Váš účet FreeLingo sme vymazali. "
+            "Všetky vaše údaje boli natrvalo odstránené z našich serverov."
+        ),
+        "footer": "Ak ste o vymazanie účtu nežiadali, bezodkladne nás kontaktujte.",
+    },
     "cs": {
         "subject": "Váš účet FreeLingo byl smazán",
         "greeting": "Dobrý den,",
@@ -708,6 +756,15 @@ _DELETION_I18N: dict[str, dict[str, str]] = {
 }
 
 _CONTACT_I18N: dict[str, dict[str, str]] = {
+    "sk": {
+        "email_title": "Správa z kontaktného formulára",
+        "subject_prefix": "[FreeLingo – kontakt]",
+        "logo": "FreeLingo: kontaktný formulár",
+        "from_label": "Odosielateľ",
+        "subject_label": "Predmet",
+        "message_label": "Správa",
+        "footer": "Odoslané prostredníctvom kontaktného formulára FreeLingo.",
+    },
     "cs": {
         "email_title": "Zpráva z kontaktního formuláře",
         "subject_prefix": "[FreeLingo – kontakt]",
@@ -891,6 +948,19 @@ _CONTACT_I18N: dict[str, dict[str, str]] = {
 }
 
 _FEEDBACK_I18N: dict[str, dict[str, str]] = {
+    "sk": {
+        "email_title": "Nová spätná väzba",
+        "logo": "FreeLingo: nová spätná väzba",
+        "feature_label": "Návrh na novú funkciu",
+        "bug_label": "Hlásenie chyby",
+        "feature_subject_prefix": "[Návrh na novú funkciu]",
+        "bug_subject_prefix": "[Hlásenie chyby]",
+        "author_label": "Autor",
+        "title_label": "Názov",
+        "description_label": "Popis",
+        "cta": "Zobraziť v administrácii",
+        "footer": "Prehľad spätnej väzby vo FreeLingo",
+    },
     "cs": {
         "email_title": "Nová zpětná vazba",
         "logo": "FreeLingo: nová zpětná vazba",
@@ -1154,6 +1224,18 @@ _FEEDBACK_I18N: dict[str, dict[str, str]] = {
 }
 
 _REVIEW_I18N: dict[str, dict[str, str]] = {
+    "sk": {
+        "email_title": "Nová recenzia",
+        "subject_prefix": "[Nová recenzia]",
+        "logo": "FreeLingo: nová recenzia",
+        "author_label": "Autor",
+        "rating_label": "Hodnotenie",
+        "language_label": "Študovaný jazyk",
+        "comment_label": "Komentár",
+        "empty_comment": "Bez komentára.",
+        "cta": "Zobraziť v administrácii",
+        "footer": "Správa recenzií vo FreeLingo",
+    },
     "cs": {
         "email_title": "Nová recenze",
         "subject_prefix": "[Nová recenze]",

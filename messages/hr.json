@@ -1396,6 +1396,7 @@
     "all": "Sve",
     "allRegisters": "Svi registri",
     "formal": "Formalno",
+    "semi-formal": "Poluformalno",
     "neutral": "Neutralno",
     "informal": "Neformalno",
     "copied": "Kopirano!",
@@ -1661,7 +1662,8 @@
         "zh-Hant": "Kineski (tradicionalni)",
         "ja": "Japanski",
         "ko": "Korejski",
-        "cs": "Češki"
+        "cs": "Češki",
+        "sk": "Slovački"
       }
     }
   },
@@ -1946,7 +1948,8 @@
     "lessonsLabel": "Lekcije",
     "flashcardsLabel": "Kartice",
     "viewDetails": "Pogledaj detalje",
-    "supportedLanguages": "Dostupni jezici"
+    "supportedLanguages": "Dostupni jezici",
+    "sk": "Slovački"
   },
   "targetLanguages": {
     "ro-RO": "Rumunjski (Rumunjska)",

@@ -40,6 +40,7 @@ SUPPORTED_LANGUAGES = {
     "ja",
     "ko",
     "cs",
+    "sk",
 }
 
 SUPPORTED_TARGET_LANGUAGES: set[str] = {
@@ -105,6 +106,7 @@ SUPPORTED_UI_LOCALES: set[str] = {
     "ja",
     "ko",
     "cs",
+    "sk",
 }
 
 VALID_LEARNING_GOALS: set[str] = {

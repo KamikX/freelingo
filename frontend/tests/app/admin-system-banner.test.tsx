@@ -122,6 +122,7 @@ describe('Admin system dashboard banner', () => {
     expect(JSON.parse(saveOptions.body).translations.ja.title).toBe('ja title')
     expect(JSON.parse(saveOptions.body).translations.ko.title).toBe('ko title')
     expect(JSON.parse(saveOptions.body).translations.cs.title).toBe('cs title')
+    expect(JSON.parse(saveOptions.body).translations.sk.title).toBe('sk title')
     expect(await screen.findByText('dashboardBanner.saveSuccess')).toBeVisible()
   })
 
@@ -148,7 +149,7 @@ describe('Admin system dashboard banner', () => {
       )
 
     render(<AdminSystemPage />)
-    expect(await screen.findByText('20/20 complete')).toBeInTheDocument()
+    expect(await screen.findByText('21/21 complete')).toBeInTheDocument()
     expect(
       screen.getAllByLabelText('dashboardBanner.fieldTitle')[0]
     ).toHaveValue('en title')
@@ -182,6 +183,7 @@ describe('Admin system dashboard banner', () => {
       'ja',
       'ko',
       'cs',
+      'sk',
     ]
     const legacyTranslations = Object.fromEntries(
       Object.entries(generatedTranslations).filter(
@@ -217,7 +219,7 @@ describe('Admin system dashboard banner', () => {
 
     render(<AdminSystemPage />)
 
-    expect(await screen.findByText('10/20 complete')).toBeVisible()
+    expect(await screen.findByText('10/21 complete')).toBeVisible()
     for (const [index, code] of missing.entries()) {
       expect(screen.getByText('dashboardBanner.save')).toBeDisabled()
       fireEvent.change(
@@ -236,7 +238,7 @@ describe('Admin system dashboard banner', () => {
         expect(input).toHaveValue('')
         fireEvent.change(input, { target: { value: translation[key] } })
       }
-      expect(screen.getByText(`${11 + index}/20 complete`)).toBeVisible()
+      expect(screen.getByText(`${11 + index}/21 complete`)).toBeVisible()
     }
     fireEvent.click(screen.getByText('dashboardBanner.save'))
     await waitFor(() => expect(mockApiFetch).toHaveBeenCalledTimes(2))
@@ -261,7 +263,7 @@ describe('Admin system dashboard banner', () => {
       .mockReturnValueOnce(preview.promise)
       .mockReturnValueOnce(save.promise)
     render(<AdminSystemPage />)
-    await screen.findByText('20/20 complete')
+    await screen.findByText('21/21 complete')
     const sourceLocale = screen.getByLabelText('dashboardBanner.sourceLocale')
     const saveButton = screen.getByText('dashboardBanner.save')
     const translateButton = screen.getByText('dashboardBanner.translate')
@@ -345,7 +347,7 @@ describe('Admin system dashboard banner', () => {
           Response.json({ translations: generatedTranslations })
         )
       render(<AdminSystemPage />)
-      await screen.findByText('19/20 complete')
+      await screen.findByText('20/21 complete')
       const titles = screen.getAllByLabelText('dashboardBanner.fieldTitle')
       fireEvent.change(titles[0], { target: { value: 'Unsaved source' } })
       const editor = screen.getByLabelText('dashboardBanner.editTranslation')
@@ -362,14 +364,14 @@ describe('Admin system dashboard banner', () => {
       expect(titles[0]).toHaveValue('Unsaved source')
       expect(editor).toHaveValue('cs')
       expect(titles[1]).toHaveValue('Koncept')
-      expect(screen.getByText('19/20 complete')).toBeVisible()
+      expect(screen.getByText('20/21 complete')).toBeVisible()
       expect(screen.getByText('dashboardBanner.save')).toBeDisabled()
       expect(translate).toBeEnabled()
 
       fireEvent.click(translate)
       await screen.findByText('dashboardBanner.translateSuccess')
       expect(screen.queryByRole('alert')).not.toBeInTheDocument()
-      expect(screen.getByText('20/20 complete')).toBeVisible()
+      expect(screen.getByText('21/21 complete')).toBeVisible()
       expect(screen.getByText('dashboardBanner.save')).toBeEnabled()
       expect(editor).toHaveValue('en')
     }

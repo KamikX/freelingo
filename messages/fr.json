@@ -1396,6 +1396,7 @@
     "all": "Tous",
     "allRegisters": "Tous les registres",
     "formal": "Formel",
+    "semi-formal": "Semi-formel",
     "neutral": "Neutre",
     "informal": "Informel",
     "copied": "Copié !",
@@ -1661,7 +1662,8 @@
         "zh-Hant": "Chinois traditionnel",
         "ja": "Japonais",
         "ko": "Coréen",
-        "cs": "Tchèque"
+        "cs": "Tchèque",
+        "sk": "Slovaque"
       }
     }
   },
@@ -1946,7 +1948,8 @@
     "lessonsLabel": "Leçons",
     "flashcardsLabel": "Flashcards",
     "viewDetails": "Voir les détails",
-    "supportedLanguages": "Langues disponibles"
+    "supportedLanguages": "Langues disponibles",
+    "sk": "Slovaque"
   },
   "targetLanguages": {
     "ro-RO": "Roumain (Roumanie)",

@@ -397,6 +397,7 @@ async def existing_db_session(session):
     [
         ("es", "Spanish", "Al usuario le gustan los gatos"),
         ("cs", "Standard Czech from Czechia", "Uživatel má rád kočky"),
+        ("sk", "Standard Slovak from Slovakia", "Používateľ má rád mačky"),
     ],
 )
 async def test_chat_reports_native_memory_tool_update(

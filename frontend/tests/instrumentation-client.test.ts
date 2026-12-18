@@ -27,6 +27,7 @@ describe('initial browser locale', () => {
 
   it.each([
     ['cs-CZ', 'cs'],
+    ['sk-SK', 'sk'],
     ['ja-JP', 'ja'],
     ['ko-KR', 'ko'],
     ['KO', 'ko'],
@@ -51,7 +52,7 @@ describe('initial browser locale', () => {
     expect(reload).not.toHaveBeenCalled()
   })
 
-  it.each(['en', 'es', 'zh-Hans', 'zh-Hant', 'ja', 'ko', 'cs'])(
+  it.each(['en', 'es', 'zh-Hans', 'zh-Hant', 'ja', 'ko', 'cs', 'sk'])(
     'preserves an explicit %s cookie without a marker',
     async (locale) => {
       document.cookie = `NEXT_LOCALE=${locale};path=/`
@@ -71,6 +72,8 @@ describe('initial browser locale', () => {
   it.each([
     ['cs-CZ', ['xx', 'fr-CA', 'cs-CZ'], 'fr'],
     ['CS', ['xx', 'cs-CZ', 'fr-CA'], 'cs'],
+    ['sk-SK', ['fr-CA', 'sk-SK'], 'fr'],
+    ['SK_sk', ['xx', 'sk-SK', 'fr-CA'], 'sk'],
     ['ja-JP', ['ko-KR', 'fr-CA', 'ja-JP'], 'ko'],
     ['ko-KR', ['xx', 'fr-CA', 'ko-KR'], 'fr'],
   ] as const)(
@@ -87,6 +90,7 @@ describe('initial browser locale', () => {
   it.each([
     ['ja-JP', 'ja'],
     ['cs-CZ', 'cs'],
+    ['sk-SK', 'sk'],
   ])(
     'uses navigator.language %s when the list is empty without reloading matching HTML',
     async (tag, locale) => {

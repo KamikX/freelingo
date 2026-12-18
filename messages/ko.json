@@ -1396,6 +1396,7 @@
     "all": "전체",
     "allRegisters": "모든 격식 수준",
     "formal": "격식체",
+    "semi-formal": "준격식체",
     "neutral": "중립적 표현",
     "informal": "비격식체",
     "copied": "복사했습니다!",
@@ -1707,7 +1708,8 @@
         "zh-Hant": "중국어(번체)",
         "ja": "일본어",
         "ko": "한국어",
-        "cs": "체코어"
+        "cs": "체코어",
+        "sk": "슬로바키아어"
       }
     }
   },
@@ -1946,7 +1948,8 @@
     "lessonsLabel": "레슨",
     "flashcardsLabel": "플래시카드",
     "viewDetails": "자세히 보기",
-    "supportedLanguages": "학습할 수 있는 언어"
+    "supportedLanguages": "학습할 수 있는 언어",
+    "sk": "슬로바키아어"
   },
   "targetLanguages": {
     "ro-RO": "루마니아어(루마니아)",

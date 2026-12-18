@@ -484,9 +484,10 @@ account emails use the native language where their domain contracts specify it. 
 notifications use the first administrator's native language with English fallback.
 
 The interface and native-language codes are `en`, `es`, `fr`, `pt`, `de`, `it`, `pl`, `nl`,
-`ro`, `ru`, `tr`, `sv`, `da`, `fi`, `hr`, `zh-Hans`, `zh-Hant`, `ja`, `ko`, and `cs`. Japanese,
-Korean, and Czech account preferences use `ja`, `ko`, and `cs`; their study-language codes are
-`ja-JP`, `ko-KR`, and `cs-CZ`, respectively.
+`ro`, `ru`, `tr`, `sv`, `da`, `fi`, `hr`, `zh-Hans`, `zh-Hant`, `ja`, `ko`, `cs`, and `sk`.
+Japanese, Korean, and Czech account preferences use `ja`, `ko`, and `cs`; their study-language
+codes are `ja-JP`, `ko-KR`, and `cs-CZ`, respectively. Slovak account preferences use `sk`;
+Slovak is not currently a study language.
 Korean uses the standard variety of South Korea. The two Chinese account codes
 are exact: `zh-Hans` uses mainland Mandarin in simplified characters; `zh-Hant` uses Taiwan Mandarin
 in traditional characters. The Chinese study language retains its separate code, `zh-CN`.

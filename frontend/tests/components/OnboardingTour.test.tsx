@@ -17,6 +17,7 @@ import cs from '../../../messages/cs.json'
 import es from '../../../messages/es.json'
 import ja from '../../../messages/ja.json'
 import ko from '../../../messages/ko.json'
+import sk from '../../../messages/sk.json'
 
 vi.mock('@/components/lingu/LinguAvatar', () => ({
   default: ({ animation }: { animation: string }) => (
@@ -39,7 +40,7 @@ function audioResponse() {
   return new Response(new Blob(['ID3audio'], { type: 'audio/mpeg' }))
 }
 
-const catalogs = { cs, es, ja, ko }
+const catalogs = { cs, es, ja, ko, sk }
 
 function showTour(withNews = false, locale: keyof typeof catalogs = 'es') {
   return render(
@@ -152,7 +153,7 @@ describe('dashboard tour', () => {
     expect(screen.queryByText(es.whatsNew.title)).not.toBeInTheDocument()
   })
 
-  it.each(['ja', 'ko', 'cs'] as const)(
+  it.each(['ja', 'ko', 'cs', 'sk'] as const)(
     'narrates the %s UI text with the selected voice after a manual click',
     async (locale) => {
       useConfigStore.setState({ ttsProvider: 'openai' })

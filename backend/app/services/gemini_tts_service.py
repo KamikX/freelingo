@@ -20,6 +20,7 @@ _BASE_URL = "https://generativelanguage.googleapis.com/v1beta"
 _SAMPLE_RATE = 24000
 _LOCALE_ALIASES = {
     "cs": "cs-CZ",
+    "sk": "sk-SK",
     "en": "en-GB",
     "es": "es-ES",
     "fr": "fr-FR",

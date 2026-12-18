@@ -1396,6 +1396,7 @@
     "all": "Tümü",
     "allRegisters": "Tüm üsluplar",
     "formal": "Resmî",
+    "semi-formal": "Yarı resmî",
     "neutral": "Nötr",
     "informal": "Gündelik",
     "copied": "Kopyalandı!",
@@ -1707,7 +1708,8 @@
         "zh-Hant": "Geleneksel Çince",
         "ja": "Japonca",
         "ko": "Korece",
-        "cs": "Çekçe"
+        "cs": "Çekçe",
+        "sk": "Slovakça"
       }
     }
   },
@@ -1946,7 +1948,8 @@
     "lessonsLabel": "Dersler",
     "flashcardsLabel": "Bilgi Kartları",
     "viewDetails": "Ayrıntıları görüntüle",
-    "supportedLanguages": "Kullanılabilir diller"
+    "supportedLanguages": "Kullanılabilir diller",
+    "sk": "Slovakça"
   },
   "targetLanguages": {
     "ro-RO": "Rumence (Romanya)",

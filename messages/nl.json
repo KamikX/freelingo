@@ -1396,6 +1396,7 @@
     "all": "Alle",
     "allRegisters": "Alle registers",
     "formal": "Formeel",
+    "semi-formal": "Semiformeel",
     "neutral": "Neutraal",
     "informal": "Informeel",
     "copied": "Gekopieerd!",
@@ -1707,7 +1708,8 @@
         "zh-Hant": "Chinees (traditioneel)",
         "ja": "Japans",
         "ko": "Koreaans",
-        "cs": "Tsjechisch"
+        "cs": "Tsjechisch",
+        "sk": "Slowaaks"
       }
     }
   },
@@ -1946,7 +1948,8 @@
     "lessonsLabel": "Lessen",
     "flashcardsLabel": "Flashcards",
     "viewDetails": "Details bekijken",
-    "supportedLanguages": "Beschikbare talen"
+    "supportedLanguages": "Beschikbare talen",
+    "sk": "Slowaaks"
   },
   "targetLanguages": {
     "ro-RO": "Roemeens (Roemenië)",

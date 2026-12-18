@@ -16,6 +16,7 @@ import pl from '../../../messages/pl.json'
 import pt from '../../../messages/pt.json'
 import ro from '../../../messages/ro.json'
 import ru from '../../../messages/ru.json'
+import sk from '../../../messages/sk.json'
 import sv from '../../../messages/sv.json'
 import tr from '../../../messages/tr.json'
 import zhHans from '../../../messages/zh-Hans.json'
@@ -37,6 +38,7 @@ const locales = {
   pt,
   ro,
   ru,
+  sk,
   sv,
   tr,
   'zh-Hans': zhHans,

@@ -10,6 +10,7 @@ import cs from '../../../messages/cs.json'
 import en from '../../../messages/en.json'
 import ja from '../../../messages/ja.json'
 import ko from '../../../messages/ko.json'
+import sk from '../../../messages/sk.json'
 import zhHans from '../../../messages/zh-Hans.json'
 import zhHant from '../../../messages/zh-Hant.json'
 
@@ -67,13 +68,15 @@ function messageContract(message: string) {
 
 describe.each([
   { locale: 'cs', messages: cs },
+  { locale: 'sk', messages: sk },
   { locale: 'ja', messages: ja },
   { locale: 'ko', messages: ko },
   { locale: 'zh-Hans', messages: zhHans },
   { locale: 'zh-Hant', messages: zhHant },
 ])('$locale interface catalog', ({ locale, messages }) => {
   it('renders every message with matching structure, arguments and rich-text tags', () => {
-    const pluralCounts = locale === 'cs' ? [0, 1, 2, 4, 5, 21, 1.5] : [0, 1, 21]
+    const pluralCounts =
+      locale === 'cs' || locale === 'sk' ? [0, 1, 2, 4, 5, 21, 1.5] : [0, 1, 21]
     for (const [key, english, translated] of messagePairs(en, messages)) {
       const { args, tags } = messageContract(english)
       expect(messageContract(translated), key).toEqual({ args, tags })
@@ -128,6 +131,18 @@ describe('Czech plurals', () => {
       expect(t(key, { count }), key).toContain(formattedCount)
     }
   })
+})
+
+describe('phrasebook register labels', () => {
+  it.each(SUPPORTED_LOCALES)(
+    'labels every supported register in %s',
+    async (locale) => {
+      const messages = (await import(`../../../messages/${locale}.json`))
+        .default
+      for (const register of ['formal', 'semi-formal', 'neutral', 'informal'])
+        expect(messages.phrasebook[register]?.trim(), register).toBeTruthy()
+    }
+  )
 })
 
 describe('interface and native language labels', () => {
