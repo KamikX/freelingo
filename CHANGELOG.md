@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.14.65] - Unreleased
+
+### Added
+
+- Add Slovak (`sk`) as an interface and native language. Learners can choose the app language independently of the language used for learning explanations and account emails.
+- Support local speech synthesis and transcription through OpenAI-compatible servers such as oMLX, with configurable models and WAV output for synthesis.
+
 ## [1.14.60] - 2026-12-16
 
 ### Fixed
