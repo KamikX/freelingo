@@ -20,15 +20,21 @@ _OPENAI_REALTIME_VOICES = frozenset(
 
 def get_tts_audio_format(service: object) -> tuple[str, str]:
     """Return the file extension and MIME type of the selected adapter's output."""
-    if isinstance(service, (GeminiTTSService, OpenAITTSService)):
+    if isinstance(service, (GeminiTTSService, OpenAITTSService)) or (
+        isinstance(service, KokoroTTSService) and service.response_format == "wav"
+    ):
         return "wav", "audio/wav"
     return "mp3", "audio/mpeg"
 
 
 class KokoroTTSService:
-    def __init__(self, base_url: str, voice: str) -> None:
-        self.base_url = base_url
+    def __init__(
+        self, base_url: str, voice: str, model_name: str = "kokoro", response_format: str = "mp3"
+    ) -> None:
+        self.base_url = base_url.rstrip("/")
         self.voice = voice
+        self.model_name = model_name
+        self.response_format = response_format
 
     async def health(self) -> None:
         """Raise if Kokoro is unreachable."""
@@ -39,16 +45,16 @@ class KokoroTTSService:
     async def synthesize(
         self, text: str, voice: str | None = None, language: str | None = None
     ) -> bytes:
-        """Call Kokoro-FastAPI and return MP3 audio bytes."""
+        """Request speech in the local server's configured audio format."""
         _ = language  # Kokoro handles language via the voice model itself
         async with httpx.AsyncClient() as client:
             response = await client.post(
                 f"{self.base_url}/v1/audio/speech",
                 json={
-                    "model": "kokoro",
+                    "model": self.model_name,
                     "input": text,
                     "voice": voice or self.voice,
-                    "response_format": "mp3",
+                    "response_format": self.response_format,
                 },
                 timeout=30.0,
             )

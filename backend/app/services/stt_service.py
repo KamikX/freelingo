@@ -53,6 +53,37 @@ class WhisperSTTService:
             return text
 
 
+class LocalTranscriptionService:
+    """Local OpenAI-compatible multipart API, independent of the LLM client."""
+
+    def __init__(self, base_url: str, model: str) -> None:
+        self.base_url = base_url.rstrip("/")
+        self.model = model
+
+    async def health(self) -> None:
+        async with httpx.AsyncClient() as client:
+            response = await client.get(f"{self.base_url}/v1/models", timeout=5.0)
+            response.raise_for_status()
+
+    async def transcribe(
+        self,
+        audio_bytes: bytes,
+        filename: str = "audio.wav",
+        mime_type: str = "audio/wav",
+        *,
+        language: str,
+    ) -> str:
+        async with httpx.AsyncClient() as client:
+            response = await client.post(
+                f"{self.base_url}/v1/audio/transcriptions",
+                data={"model": self.model, "language": language, "response_format": "json"},
+                files={"file": (filename, audio_bytes, mime_type)},
+                timeout=60.0,
+            )
+            response.raise_for_status()
+            return response.json()["text"].strip()
+
+
 class OpenAISTTService:
     def __init__(self, api_key: str, model: str) -> None:
         if not isinstance(model, str) or not model.strip():

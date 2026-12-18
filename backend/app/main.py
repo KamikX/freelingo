@@ -61,7 +61,7 @@ from app.routers import config as config_router
 from app.routers import health as health_router
 from app.services.gemini_tts_service import GeminiTTSService
 from app.services.llm_adapter import llm_adapter
-from app.services.stt_service import OpenAISTTService, WhisperSTTService
+from app.services.stt_service import LocalTranscriptionService, OpenAISTTService, WhisperSTTService
 from app.services.tts_service import KokoroTTSService, OpenAITTSService
 
 
@@ -112,7 +112,12 @@ async def lifespan(app: FastAPI):  # noqa: ANN201
             timeout=settings.GEMINI_TTS_TIMEOUT_SECONDS,
         )
     else:
-        app.state.tts_service = KokoroTTSService(settings.TTS_BASE_URL, settings.TTS_VOICE)
+        app.state.tts_service = KokoroTTSService(
+            settings.TTS_BASE_URL,
+            settings.TTS_VOICE,
+            settings.LOCAL_TTS_MODEL,
+            settings.LOCAL_TTS_FORMAT,
+        )
 
     if settings.STT_PROVIDER == "openai":
         if not settings.OPENAI_API_KEY:
@@ -120,6 +125,10 @@ async def lifespan(app: FastAPI):  # noqa: ANN201
         app.state.stt_service = OpenAISTTService(
             api_key=settings.OPENAI_API_KEY,
             model=settings.OPENAI_STT_MODEL,
+        )
+    elif settings.LOCAL_STT_MODEL.strip():
+        app.state.stt_service = LocalTranscriptionService(
+            settings.STT_BASE_URL, settings.LOCAL_STT_MODEL.strip()
         )
     else:
         app.state.stt_service = WhisperSTTService(settings.STT_BASE_URL)

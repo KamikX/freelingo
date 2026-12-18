@@ -12,7 +12,7 @@ from app.main import app
 from app.models.conversation import Conversation
 from app.routers import tts as tts_router
 from app.services.prompts.speech import build_realtime_reading_instructions
-from app.services.tts_service import KokoroTTSService, OpenAITTSService
+from app.services.tts_service import KokoroTTSService, OpenAITTSService, get_tts_audio_format
 from tests.conftest import make_study_plan
 
 MODEL = "gpt-realtime-2.1-mini"
@@ -40,6 +40,25 @@ def realtime(monkeypatch, wav_audio):
 def service(monkeypatch):
     monkeypatch.setattr("app.services.tts_service.openai.AsyncOpenAI", Mock())
     return OpenAITTSService("test-key", MODEL, "female")
+
+
+async def test_local_speech_requests_configured_wav_model(monkeypatch, wav_audio):
+    post = AsyncMock(return_value=Mock(content=wav_audio))
+    monkeypatch.setattr("app.services.tts_service.httpx.AsyncClient.post", post)
+    service = KokoroTTSService("http://omlx:8000/", "af_heart", "Kokoro-82M-bf16", "wav")
+
+    assert await service.synthesize("Hello") == wav_audio
+    assert get_tts_audio_format(service) == ("wav", "audio/wav")
+    post.assert_awaited_once_with(
+        "http://omlx:8000/v1/audio/speech",
+        json={
+            "model": "Kokoro-82M-bf16",
+            "input": "Hello",
+            "voice": "af_heart",
+            "response_format": "wav",
+        },
+        timeout=30.0,
+    )
 
 
 async def test_realtime_skips_blank_text(service, realtime):
@@ -308,6 +327,8 @@ async def test_chat_playback_converts_markdown_before_synthesis(
     db_session.add(conversation)
     await db_session.commit()
     service = Mock(spec=OpenAITTSService if provider == "openai" else KokoroTTSService)
+    if provider == "local":
+        service.response_format = "mp3"
     audio = wav_audio if provider == "openai" else b"ID3audio"
     service.synthesize.return_value = audio
     monkeypatch.setattr(app.state, "tts_service", service, raising=False)

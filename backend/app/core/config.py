@@ -29,6 +29,8 @@ class Settings(BaseSettings):
     DEEPSEEK_MODEL: str = ""
     TTS_PROVIDER: Literal["local", "openai", "gemini"] = "local"
     TTS_BASE_URL: str = "http://kokoro:8880"
+    LOCAL_TTS_MODEL: str = Field(default="kokoro", min_length=1)
+    LOCAL_TTS_FORMAT: Literal["mp3", "wav"] = "mp3"
     TTS_VOICE: str = "af_heart"
     OPENAI_TTS_MODEL: str = ""
     OPENAI_TTS_VOICE: Literal["female", "male"] = "female"
@@ -43,6 +45,7 @@ class Settings(BaseSettings):
     GEMINI_TTS_TIMEOUT_SECONDS: float = Field(default=50.0, gt=0, allow_inf_nan=False)
     STT_PROVIDER: Literal["local", "openai"] = "local"
     STT_BASE_URL: str = "http://whisper:9000"
+    LOCAL_STT_MODEL: str = ""
     OPENAI_STT_MODEL: str = ""
     RATE_LIMIT_ENABLED: bool = True
     CORS_ORIGINS: list[str] = ["http://localhost:3000"]

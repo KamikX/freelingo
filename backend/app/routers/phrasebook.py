@@ -40,7 +40,7 @@ from app.services.resource_native_help import (
     native_help_lock_key,
     upsert_native_help,
 )
-from app.services.tts_service import OpenAITTSService, get_tts_audio_format
+from app.services.tts_service import KokoroTTSService, OpenAITTSService, get_tts_audio_format
 
 router = APIRouter(prefix="/api/phrasebook", tags=["phrasebook"])
 logger = get_logger(__name__)
@@ -264,6 +264,12 @@ async def get_phrase_audio(
     tts_service = getattr(request.app.state, "tts_service", None)
     if isinstance(tts_service, (GeminiTTSService, OpenAITTSService)):
         cache_key = tts_service.get_cache_key(phrase.text, language=language)
+    elif isinstance(tts_service, KokoroTTSService) and (
+        tts_service.model_name != "kokoro" or tts_service.response_format != "mp3"
+    ):
+        cache_key = hashlib.sha256(
+            f"{cache_key}:{tts_service.model_name}:{tts_service.voice}".encode()
+        ).hexdigest()[:16]
     audio_dir = os.path.join(settings.AUDIO_STORAGE_PATH, "phrasebook", iso)
     extension, media_type = get_tts_audio_format(tts_service)
     cache_path = os.path.join(audio_dir, f"{cache_key}.{extension}")

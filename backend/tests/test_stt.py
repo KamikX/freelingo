@@ -5,7 +5,7 @@ from unittest.mock import AsyncMock
 import pytest
 
 from app.main import app
-from app.services.stt_service import OpenAISTTService, WhisperSTTService
+from app.services.stt_service import LocalTranscriptionService, OpenAISTTService, WhisperSTTService
 
 LANGUAGE_CASES = [
     ("en-US", "en"),
@@ -241,5 +241,20 @@ async def test_local_stt_forwards_required_language(monkeypatch) -> None:
         "http://whisper:9000/asr",
         params={"output": "json", "language": "de", "task": "transcribe"},
         files={"audio_file": ("recording.wav", b"wav-bytes", "audio/wav")},
+        timeout=60.0,
+    )
+
+
+async def test_local_transcription_sends_model_and_explicit_language(monkeypatch):
+    response = SimpleNamespace(raise_for_status=lambda: None, json=lambda: {"text": " Hallo "})
+    post = AsyncMock(return_value=response)
+    monkeypatch.setattr("app.services.stt_service.httpx.AsyncClient.post", post)
+    service = LocalTranscriptionService("http://omlx:8000/", "whisper-test")
+
+    assert await service.transcribe(b"audio", language="de") == "Hallo"
+    post.assert_awaited_once_with(
+        "http://omlx:8000/v1/audio/transcriptions",
+        data={"model": "whisper-test", "language": "de", "response_format": "json"},
+        files={"file": ("audio.wav", b"audio", "audio/wav")},
         timeout=60.0,
     )

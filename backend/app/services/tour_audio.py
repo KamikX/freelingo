@@ -29,10 +29,10 @@ async def get_tour_audio(
             "text": text,
             "locale": locale,
             "provider": "local",
-            "model": "kokoro",
+            "model": service.model_name,
             "voice": effective_voice,
             "speed": 1.0,
-            "format": "mp3",
+            "format": service.response_format,
         }
         key = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
     directory = Path(settings.AUDIO_STORAGE_PATH) / "tour" / locale
