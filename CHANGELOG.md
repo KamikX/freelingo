@@ -8,8 +8,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ### Added
 
+- Add an optional assisted mode to written chat with automatic sentence translation or correction, native-language explanations, complete reply translation, and independently toggleable IPA and approximate-pronunciation aids. Natural conversation remains the default, and the main reply stays the stored, spoken, and voice-continuation text.
 - Add Slovak (`sk`) as an interface and native language. Learners can choose the app language independently of the language used for learning explanations and account emails.
 - Support local speech synthesis and transcription through OpenAI-compatible servers such as oMLX, with configurable models and WAV output for synthesis.
+
+### Changed
+
+- Add the nullable `chat_history.assistance` JSON column in migration `0067_chat_assistance` to store optional assisted-chat help separately from message content; existing messages remain unchanged.
 
 ## [1.14.60] - 2026-12-16
 

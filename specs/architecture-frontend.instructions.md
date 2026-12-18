@@ -316,6 +316,22 @@ Only completed assistant replies expose word selection and audio. `/api/tts` con
 text to a spoken representation on the backend. Voice transcripts use their existing component;
 text-only transcripts remain compatible with the chat history renderer.
 
+Assisted written chat shares `components/chat/ChatMessageContent.tsx` and the types in
+`components/chat/types.ts` between live streamed messages and restored history. The chat page adds
+an accessible natural/assisted mode choice and two independent `aria-pressed` pronunciation toggles
+using root `messages/*.json` chat labels, `fl-*` tokens, visible selection indicators, and disabled
+states during generation. State is local to the open chat, retains the last combination across
+natural mode, and resets on account or target-language remount. Each request snapshots the selected
+settings and sends only `assistance: {ipa, approximate_pronunciation}` when enabled.
+
+`ChatMessageContent` renders learner help as plain text before the main `ChatMarkdown` reply inside
+`TargetLanguageText`, then renders reply pronunciation aids and translation as plain text below,
+skipping empty sections. The target-language learner sentence uses `TargetLanguageText`; native
+explanations and translations remain literal text. SSE `assistance` attaches only to the current
+streaming assistant message and `response_reset` clears it. `AudioPlayer`, selected-word lookup,
+message `content`, and `voice_context` receive only the clean main reply; `continueInVoice()` copies
+explicitly only `role` and `content`. Existing and natural messages render unchanged.
+
 ## Canonical learning data
 
 Curriculum, grammar, vocabulary, phrasebook, and assessment datasets are backend-owned resources.

@@ -236,7 +236,7 @@ async def test_voice_persistence_credits_reward_with_ordered_transcript(
     )
     assert response.status_code == 200
     assert response.json()["messages"] == [
-        {"role": row.role, "content": row.content} for row in rows
+        {"role": row.role, "content": row.content, "assistance": None} for row in rows
     ]
 
 

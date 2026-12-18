@@ -22,19 +22,14 @@ import { useConfigStore } from '@/store/config'
 import { isSubscribed, isFreemiumTrialActive } from '@/store/auth'
 import { WordTooltip, useWordSave } from '@/components/ui/WordTooltip'
 import { PageLoading } from '@/components/ui/page-loading'
-import { TargetLanguageText } from '@/components/TargetLanguageText'
-import { ChatMarkdown } from '@/components/chat/ChatMarkdown'
+import { ChatMessageContent } from '@/components/chat/ChatMessageContent'
+import type { ChatAssistance, ChatMessage } from '@/components/chat/types'
 import { AuthAvatarImage } from '@/components/AuthAvatarImage'
 import { MemorySavedToast } from '@/components/memory/MemorySavedToast'
 import { useTransientToast } from '@/hooks/useTransientToast'
 import { useTrialStatus } from '@/hooks/useTrialStatus'
 import { readSseData } from '@/lib/sse'
 import LinguAvatar from '@/components/lingu/LinguAvatar'
-
-interface Message {
-  role: 'user' | 'assistant'
-  content: string
-}
 
 interface Conversation {
   id: number
@@ -51,6 +46,7 @@ interface ChatSseEvent {
   error?: string
   done?: boolean
   memory_updated?: boolean
+  assistance?: ChatAssistance | null
 }
 
 export default function ChatPage() {
@@ -78,8 +74,11 @@ function ChatContent() {
   } = useWordSave()
   const [conversations, setConversations] = useState<Conversation[]>([])
   const [activeId, setActiveId] = useState<number | null>(null)
-  const [messages, setMessages] = useState<Message[]>([])
+  const [messages, setMessages] = useState<ChatMessage[]>([])
   const [input, setInput] = useState('')
+  const [assistanceEnabled, setAssistanceEnabled] = useState(false)
+  const [assistanceIpa, setAssistanceIpa] = useState(true)
+  const [assistanceApproximate, setAssistanceApproximate] = useState(true)
   const [sending, setSending] = useState(false)
   const [sendingWarn, setSendingWarn] = useState(false)
   const sendingTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -265,6 +264,7 @@ function ChatContent() {
     const context = messages
       .filter((m) => m.content.trim().length > 0)
       .slice(-20)
+      .map(({ role, content }) => ({ role, content }))
     // Only pass the message context — no conversation_id.
     // The voice session will create its own new conversation record so the
     // original text chat stays clean and the two appear as separate entries
@@ -360,6 +360,12 @@ function ChatContent() {
       useLanguageStore.getState().activeLanguage?.code === activeLanguage?.code
     ++selectionVersion.current
     const text = input.trim()
+    const requestAssistance = assistanceEnabled
+      ? {
+          ipa: assistanceIpa,
+          approximate_pronunciation: assistanceApproximate,
+        }
+      : null
     setInput('')
     setError('')
     setMessages((prev) => [...prev, { role: 'user', content: text }])
@@ -370,7 +376,11 @@ function ChatContent() {
         method: 'POST',
         signal: controller.signal,
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: text, conversation_id: activeId }),
+        body: JSON.stringify({
+          message: text,
+          conversation_id: activeId,
+          ...(requestAssistance ? { assistance: requestAssistance } : {}),
+        }),
       })
       if (!current()) return
 
@@ -403,6 +413,7 @@ function ChatContent() {
       }
 
       let assistantContent = ''
+      let assistantAssistance: ChatAssistance | null = null
       let streamCompleted = false
       setMessages((prev) => [...prev, { role: 'assistant', content: '' }])
 
@@ -417,6 +428,7 @@ function ChatContent() {
         if (data.response_reset) {
           dismissTooltip()
           assistantContent = ''
+          assistantAssistance = null
           setMessages((prev) => {
             const copy = [...prev]
             copy[copy.length - 1] = { role: 'assistant', content: '' }
@@ -427,9 +439,24 @@ function ChatContent() {
           assistantContent += data.token
           setMessages((prev) => {
             const copy = [...prev]
+            const last = copy[copy.length - 1]
             copy[copy.length - 1] = {
+              ...last,
               role: 'assistant',
               content: assistantContent,
+            }
+            return copy
+          })
+        }
+        if (data.assistance) {
+          assistantAssistance = data.assistance
+          setMessages((prev) => {
+            const copy = [...prev]
+            const last = copy[copy.length - 1]
+            if (!last || last.role !== 'assistant') return prev
+            copy[copy.length - 1] = {
+              ...last,
+              assistance: assistantAssistance,
             }
             return copy
           })
@@ -702,31 +729,17 @@ function ChatContent() {
                     )}
                   </div>
                   <div className={`max-w-[75%] min-w-[10rem] text-left`}>
-                    <TargetLanguageText
-                      as="div"
-                      languageCode={targetLanguageCode}
-                      className={`word-selectable max-w-[70ch] border px-4 py-3 text-left ${
-                        msg.role === 'user'
-                          ? 'bg-fl-accent text-fl-accent-fg border-fl-accent'
-                          : 'bg-fl-surface text-fl-fg-2 border-fl-border'
-                      }`}
-                      onPointerUp={
+                    <ChatMessageContent
+                      message={msg}
+                      targetLanguageCode={targetLanguageCode}
+                      streaming={sending && i === messages.length - 1}
+                      onTextSelection={
                         msg.role === 'assistant' &&
                         !(sending && i === messages.length - 1)
-                          ? () => handleTextSelection(msg.content)
+                          ? (content) => handleTextSelection(content)
                           : undefined
                       }
-                    >
-                      {msg.content ? (
-                        msg.role === 'assistant' ? (
-                          <ChatMarkdown>{msg.content}</ChatMarkdown>
-                        ) : (
-                          msg.content
-                        )
-                      ) : sending && i === messages.length - 1 ? (
-                        <span className="text-fl-muted-2 animate-pulse">▌</span>
-                      ) : null}
-                    </TargetLanguageText>
+                    />
                     {msg.role === 'assistant' &&
                       msg.content &&
                       !(sending && i === messages.length - 1) && (
@@ -759,6 +772,85 @@ function ChatContent() {
               <PaywallBanner feature="chat" compact />
             ) : (
               <>
+                <div className="mb-3 flex flex-col gap-2">
+                  <div
+                    role="group"
+                    aria-label={t('assistanceMode')}
+                    className="flex flex-wrap items-center gap-2"
+                  >
+                    <span className="text-fl-hint text-fl-muted-2 mr-1 font-mono tracking-widest uppercase">
+                      {t('assistanceMode')}
+                    </span>
+                    <button
+                      type="button"
+                      aria-pressed={!assistanceEnabled}
+                      disabled={sending || historyUnavailable}
+                      onClick={() => setAssistanceEnabled(false)}
+                      className={`focus-visible:outline-fl-accent inline-flex min-h-11 items-center justify-center gap-1 border px-3 py-1.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-40 ${
+                        !assistanceEnabled
+                          ? 'bg-fl-fg text-fl-bg border-fl-fg'
+                          : 'border-fl-border text-fl-muted-2 hover:border-fl-border-2 hover:text-fl-fg'
+                      }`}
+                    >
+                      {!assistanceEnabled && <span aria-hidden="true">✓</span>}
+                      {t('assistanceNatural')}
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={assistanceEnabled}
+                      disabled={sending || historyUnavailable}
+                      onClick={() => setAssistanceEnabled(true)}
+                      className={`focus-visible:outline-fl-accent inline-flex min-h-11 items-center justify-center gap-1 border px-3 py-1.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-40 ${
+                        assistanceEnabled
+                          ? 'bg-fl-fg text-fl-bg border-fl-fg'
+                          : 'border-fl-border text-fl-muted-2 hover:border-fl-border-2 hover:text-fl-fg'
+                      }`}
+                    >
+                      {assistanceEnabled && <span aria-hidden="true">✓</span>}
+                      {t('assistanceWith')}
+                    </button>
+                  </div>
+                  {assistanceEnabled && (
+                    <div
+                      role="group"
+                      aria-label={t('assistanceOptions')}
+                      className="flex flex-wrap items-center gap-2"
+                    >
+                      <button
+                        type="button"
+                        aria-pressed={assistanceIpa}
+                        disabled={sending || historyUnavailable}
+                        onClick={() => setAssistanceIpa((value) => !value)}
+                        className={`focus-visible:outline-fl-accent inline-flex min-h-11 items-center justify-center gap-1 border px-3 py-1.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-40 ${
+                          assistanceIpa
+                            ? 'bg-fl-fg text-fl-bg border-fl-fg'
+                            : 'border-fl-border text-fl-muted-2 hover:border-fl-border-2 hover:text-fl-fg'
+                        }`}
+                      >
+                        {assistanceIpa && <span aria-hidden="true">✓</span>}
+                        {t('assistanceIpa')}
+                      </button>
+                      <button
+                        type="button"
+                        aria-pressed={assistanceApproximate}
+                        disabled={sending || historyUnavailable}
+                        onClick={() =>
+                          setAssistanceApproximate((value) => !value)
+                        }
+                        className={`focus-visible:outline-fl-accent inline-flex min-h-11 items-center justify-center gap-1 border px-3 py-1.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-40 ${
+                          assistanceApproximate
+                            ? 'bg-fl-fg text-fl-bg border-fl-fg'
+                            : 'border-fl-border text-fl-muted-2 hover:border-fl-border-2 hover:text-fl-fg'
+                        }`}
+                      >
+                        {assistanceApproximate && (
+                          <span aria-hidden="true">✓</span>
+                        )}
+                        {t('assistanceApproximate')}
+                      </button>
+                    </div>
+                  )}
+                </div>
                 <div className="flex gap-2">
                   <input
                     ref={inputRef}

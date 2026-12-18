@@ -1322,7 +1322,18 @@
     "deleteConfirm": "Șterge",
     "enterToSend": "Enter pentru a trimite",
     "continueInVoice": "Continuă cu voce",
-    "memoryUpdated": "Memorie actualizată"
+    "memoryUpdated": "Memorie actualizată",
+    "assistanceMode": "Mod de conversație",
+    "assistanceNatural": "Conversație naturală",
+    "assistanceWith": "Cu asistență",
+    "assistanceOptions": "Ajutoare de asistență",
+    "assistanceIpa": "AFI",
+    "assistanceApproximate": "Pronunție aproximativă",
+    "assistanceHowToSay": "Cum se spune",
+    "assistanceCorrection": "Corectare",
+    "assistanceMixed": "Propoziție naturală",
+    "assistanceWhy": "De ce",
+    "assistanceReplyTranslation": "Traducere"
   },
   "progress": {
     "title": "Progres",

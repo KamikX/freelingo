@@ -1322,7 +1322,18 @@
     "deleteConfirm": "Delete",
     "enterToSend": "Enter to send",
     "continueInVoice": "Continue in voice",
-    "memoryUpdated": "Memory updated"
+    "memoryUpdated": "Memory updated",
+    "assistanceMode": "Conversation mode",
+    "assistanceNatural": "Natural conversation",
+    "assistanceWith": "With assistance",
+    "assistanceOptions": "Assistance aids",
+    "assistanceIpa": "IPA",
+    "assistanceApproximate": "Approximate pronunciation",
+    "assistanceHowToSay": "How to say",
+    "assistanceCorrection": "Correction",
+    "assistanceMixed": "Natural sentence",
+    "assistanceWhy": "Why",
+    "assistanceReplyTranslation": "Translation"
   },
   "progress": {
     "title": "Progress",

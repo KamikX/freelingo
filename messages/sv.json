@@ -1322,7 +1322,18 @@
     "deleteConfirm": "Radera",
     "enterToSend": "Tryck på Enter för att skicka",
     "continueInVoice": "Fortsätt med röst",
-    "memoryUpdated": "Minnet har uppdaterats"
+    "memoryUpdated": "Minnet har uppdaterats",
+    "assistanceMode": "Konversationsläge",
+    "assistanceNatural": "Naturlig konversation",
+    "assistanceWith": "Med hjälp",
+    "assistanceOptions": "Hjälpverktyg",
+    "assistanceIpa": "IPA",
+    "assistanceApproximate": "Ungefärligt uttal",
+    "assistanceHowToSay": "Så säger man",
+    "assistanceCorrection": "Rättelse",
+    "assistanceMixed": "Naturlig mening",
+    "assistanceWhy": "Varför",
+    "assistanceReplyTranslation": "Översättning"
   },
   "progress": {
     "title": "Framsteg",

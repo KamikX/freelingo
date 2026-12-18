@@ -140,6 +140,33 @@ target-language passages without blocking native support. Normal turns and tool-
 these policies and the optional written-chat formatting policy above. Conversational quality remains
 model-dependent; these are prompt instructions, not deterministic output checks.
 
+Written chat also supports an optional assisted mode selected by the request's `assistance` object.
+In assisted mode, the prompt branches only the written-response rules that differ: it replaces the
+natural-mode translation-limiting language policy and output format with assisted teaching and
+structured-output instructions. The Lingu persona, scope and content safety rules, target-language
+policy, language overlays, student context, memory context, and native memory tool policy remain.
+The native language comes from the account profile; the target language and CEFR level come from the
+owned study plan or active-language context. The main reply is written in the target language first,
+allowing the existing optional written-chat Markdown. The model then writes `<<<ASSISTANCE>>>` on its
+own line and one JSON object without Markdown fences containing:
+
+- `learner`: required `kind` (`translation`, `correction`, `mixed`, or `original`) plus optional
+  `text` and `note`; `original` uses the learner's original message and omits repeated text/notes.
+- `reply`: required `translation` of the entire main reply into the profile native language.
+- Optional `ipa` and `approximate_pronunciation` fields on both objects only when the corresponding
+  request toggle is enabled. IPA respects the target regional variant; approximate pronunciation
+  follows native-language conventions. Both aids are orientation-only and apply to the translated,
+  corrected, or mixed learner sentence, or the original sentence for `original`, and to the complete
+  Lingu reply.
+
+The assisted prompt instructs Lingu to preserve a native-language original without marking it as an
+error, correct only real target-language errors with a short native-language explanation while
+respecting regional variants, offer a natural target-language sentence with a short explanation for
+mixed input without inventing errors in ambiguous short messages, include any follow-up question in
+both the reply and its translation, and not force a question into a farewell. Disabled pronunciation
+fields are not requested in the prompt. The ordinary and tool-free fallback prompts receive the same
+assistance settings; natural mode retains the existing prompt unchanged.
+
 Voice output uses short TTS-safe plain text. Detailed persistence, access, and streaming behavior
 belongs to Platform and Voice Conversation specs.
 
@@ -234,7 +261,8 @@ generating native-language explanation.
 
 ## Roles and output modes
 
-- Tutor and voice: system prompt with streaming conversational text.
+- Tutor and voice: system prompt with streaming conversational text; assisted written chat appends
+  one structured assistance JSON object after the visible reply and delimiter.
 - Lesson generation/regeneration/evaluation and flashcards: system prompt with Pydantic structured
   output.
 - Comprehension generation and static-resource native help: user prompt with Pydantic structured output.

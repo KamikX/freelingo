@@ -1322,7 +1322,18 @@
     "deleteConfirm": "刪除",
     "enterToSend": "按 Enter 鍵傳送",
     "continueInVoice": "繼續用語音聊",
-    "memoryUpdated": "記憶已更新"
+    "memoryUpdated": "記憶已更新",
+    "assistanceMode": "對話模式",
+    "assistanceNatural": "自然對話",
+    "assistanceWith": "帶輔助",
+    "assistanceOptions": "輔助選項",
+    "assistanceIpa": "IPA",
+    "assistanceApproximate": "近似發音",
+    "assistanceHowToSay": "怎麼說",
+    "assistanceCorrection": "糾正",
+    "assistanceMixed": "自然句子",
+    "assistanceWhy": "原因",
+    "assistanceReplyTranslation": "翻譯"
   },
   "progress": {
     "title": "學習進度",

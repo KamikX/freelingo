@@ -22,11 +22,13 @@ from app.models.llm_usage import LLMUsage
 from app.models.progress import Progress
 from app.models.user import User
 from app.schemas.chat import (
+    ChatAssistanceRequest,
     ChatHistoryResponse,
     ChatRequest,
     ConversationCreate,
     ConversationResponse,
 )
+from app.services.chat_assistance import AssistanceStreamSplitter, parse_assistance_payload
 from app.services.language_helpers import get_language_name, get_native_language_name
 from app.services.learning_analytics import record_lingu_practice
 from app.services.llm_adapter import (
@@ -68,6 +70,7 @@ def _build_tutor_system_prompt(
     memory_context: str,
     language_prompt_overlay: str = "",
     memory_tools_enabled: bool = True,
+    assistance: ChatAssistanceRequest | None = None,
 ) -> str:
     return build_tutor_system_prompt(
         student_name=student_name,
@@ -82,6 +85,7 @@ def _build_tutor_system_prompt(
         memory_context=memory_context,
         language_prompt_overlay=language_prompt_overlay,
         memory_tools_enabled=memory_tools_enabled,
+        assistance=assistance,
     )
 
 
@@ -217,7 +221,10 @@ async def get_conversation_messages(
         .order_by(ChatHistory.created_at.asc(), ChatHistory.id.asc())
         .limit(MAX_HISTORY)
     )
-    messages = [{"role": m.role, "content": m.content} for m in result.scalars().all()]
+    messages = [
+        {"role": m.role, "content": m.content, "assistance": m.assistance}
+        for m in result.scalars().all()
+    ]
     return ChatHistoryResponse(messages=messages)
 
 
@@ -246,6 +253,7 @@ async def chat(
             )
 
     cefr_level, target_language, study_plan_id = await _resolve_chat_context(db, current_user)
+    assistance_options = request_data.assistance
 
     # Resolve or create conversation
     if request_data.conversation_id:
@@ -344,6 +352,7 @@ async def chat(
         user_context=user_context,
         memory_context=memory_context,
         language_prompt_overlay=language_prompt_overlay,
+        assistance=assistance_options,
     )
     fallback_system_prompt = _build_tutor_system_prompt(
         student_name=current_user.display_name,
@@ -358,6 +367,7 @@ async def chat(
         memory_context=memory_context,
         language_prompt_overlay=language_prompt_overlay,
         memory_tools_enabled=False,
+        assistance=assistance_options,
     )
 
     user_message = ChatHistory(
@@ -397,6 +407,7 @@ async def chat(
         full_response = ""
         memory_updated_sent = False
         stream = None
+        splitter = AssistanceStreamSplitter() if assistance_options is not None else None
         try:
             yield f"data: {json.dumps({'conversation_id': conversation_id})}\n\n"
 
@@ -425,6 +436,8 @@ async def chat(
                     continue
                 if isinstance(chunk, LLMStreamReset):
                     full_response = ""
+                    if splitter is not None:
+                        splitter = AssistanceStreamSplitter()
                     yield f"data: {json.dumps({'response_reset': True})}\n\n"
                     continue
                 token = (
@@ -433,8 +446,29 @@ async def chat(
                     else getattr(getattr(chunk.choices[0], "delta", None), "content", None)
                 )
                 if token:
-                    full_response += token
-                    yield f"data: {json.dumps({'token': token})}\n\n"
+                    if splitter is None:
+                        full_response += token
+                        yield f"data: {json.dumps({'token': token})}\n\n"
+                    else:
+                        visible = splitter.feed(token)
+                        if visible:
+                            full_response += visible
+                            yield f"data: {json.dumps({'token': visible})}\n\n"
+
+            if splitter is not None:
+                tail = splitter.finish()
+                if tail:
+                    full_response += tail
+                    yield f"data: {json.dumps({'token': tail})}\n\n"
+
+            assistance_data = None
+            if splitter is not None and splitter.delimiter_found and assistance_options is not None:
+                parsed_assistance = parse_assistance_payload(splitter.appendix, assistance_options)
+                if parsed_assistance is not None:
+                    assistance_data = parsed_assistance.model_dump(exclude_none=True)
+
+            if splitter is not None and not full_response.strip():
+                raise LLMError("Assisted chat response contained no visible reply")
 
             memory_updated = any(
                 result.content.get("saved") is True
@@ -449,6 +483,7 @@ async def chat(
                 conversation_id=conversation_id,
                 role="assistant",
                 content=full_response,
+                assistance=assistance_data,
                 study_plan_id=study_plan_id,
                 target_language=target_language,
                 modality="chat",
@@ -467,6 +502,8 @@ async def chat(
                 user_agent=request.headers.get("user-agent", ""),
             )
 
+            if assistance_data is not None:
+                yield f"data: {json.dumps({'assistance': assistance_data})}\n\n"
             yield f"data: {json.dumps({'done': True})}\n\n"
 
             # Record freemium chat usage (best-effort)
@@ -544,5 +581,8 @@ async def get_history(
         .order_by(ChatHistory.created_at.asc(), ChatHistory.id.asc())
         .limit(MAX_HISTORY)
     )
-    messages = [{"role": m.role, "content": m.content} for m in result.scalars().all()]
+    messages = [
+        {"role": m.role, "content": m.content, "assistance": m.assistance}
+        for m in result.scalars().all()
+    ]
     return ChatHistoryResponse(messages=messages)

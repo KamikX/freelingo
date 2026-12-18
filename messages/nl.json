@@ -1322,7 +1322,18 @@
     "deleteConfirm": "Verwijderen",
     "enterToSend": "Enter om te versturen",
     "continueInVoice": "Verdergaan met spraak",
-    "memoryUpdated": "Geheugen bijgewerkt"
+    "memoryUpdated": "Geheugen bijgewerkt",
+    "assistanceMode": "Gespreksmodus",
+    "assistanceNatural": "Natuurlijk gesprek",
+    "assistanceWith": "Met ondersteuning",
+    "assistanceOptions": "Ondersteuningshulp",
+    "assistanceIpa": "IPA",
+    "assistanceApproximate": "Geschatte uitspraak",
+    "assistanceHowToSay": "Hoe zeg je",
+    "assistanceCorrection": "Correctie",
+    "assistanceMixed": "Natuurlijke zin",
+    "assistanceWhy": "Waarom",
+    "assistanceReplyTranslation": "Vertaling"
   },
   "progress": {
     "title": "Voortgang",

@@ -1322,7 +1322,18 @@
     "deleteConfirm": "削除",
     "enterToSend": "変換中はEnterキーで確定、確定後はEnterキーで送信",
     "continueInVoice": "音声で会話を続ける",
-    "memoryUpdated": "メモリを更新しました"
+    "memoryUpdated": "メモリを更新しました",
+    "assistanceMode": "会話モード",
+    "assistanceNatural": "自然な会話",
+    "assistanceWith": "アシスト付き",
+    "assistanceOptions": "アシストの補助",
+    "assistanceIpa": "IPA",
+    "assistanceApproximate": "おおよその発音",
+    "assistanceHowToSay": "こう言います",
+    "assistanceCorrection": "修正",
+    "assistanceMixed": "自然な文",
+    "assistanceWhy": "理由",
+    "assistanceReplyTranslation": "翻訳"
   },
   "progress": {
     "title": "学習の進捗",

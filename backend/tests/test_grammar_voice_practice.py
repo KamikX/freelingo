@@ -237,7 +237,9 @@ async def test_original_plan_full_context_and_existing_transcript_path(
         f"/api/chat/conversations/{conversation.id}/messages", headers=headers
     )
     assert response.status_code == 200
-    assert response.json()["messages"] == [{"role": r.role, "content": r.content} for r in rows]
+    assert response.json()["messages"] == [
+        {"role": r.role, "content": r.content, "assistance": None} for r in rows
+    ]
     await voice_runtime.start(
         grammar_practice_session_id=session.id, conversation_id=conversation.id
     )

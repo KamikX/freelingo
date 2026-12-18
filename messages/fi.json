@@ -1322,7 +1322,18 @@
     "deleteConfirm": "Poista",
     "enterToSend": "Lähetä Enterillä",
     "continueInVoice": "Jatka äänellä",
-    "memoryUpdated": "Muisto päivitetty"
+    "memoryUpdated": "Muisto päivitetty",
+    "assistanceMode": "Keskustelutila",
+    "assistanceNatural": "Luonnollinen keskustelu",
+    "assistanceWith": "Avustettuna",
+    "assistanceOptions": "Avustusapuvälineet",
+    "assistanceIpa": "IPA",
+    "assistanceApproximate": "Likimääräinen ääntäminen",
+    "assistanceHowToSay": "Näin sanotaan",
+    "assistanceCorrection": "Korjaus",
+    "assistanceMixed": "Luonnollinen lause",
+    "assistanceWhy": "Miksi",
+    "assistanceReplyTranslation": "Käännös"
   },
   "progress": {
     "title": "Edistyminen",

@@ -1322,7 +1322,18 @@
     "deleteConfirm": "Sil",
     "enterToSend": "Göndermek için Enter",
     "continueInVoice": "Sesli devam et",
-    "memoryUpdated": "Anı güncellendi"
+    "memoryUpdated": "Anı güncellendi",
+    "assistanceMode": "Sohbet modu",
+    "assistanceNatural": "Doğal sohbet",
+    "assistanceWith": "Yardımlı",
+    "assistanceOptions": "Yardım ipuçları",
+    "assistanceIpa": "IPA",
+    "assistanceApproximate": "Yaklaşık telaffuz",
+    "assistanceHowToSay": "Nasıl söylenir",
+    "assistanceCorrection": "Düzeltme",
+    "assistanceMixed": "Doğal cümle",
+    "assistanceWhy": "Neden",
+    "assistanceReplyTranslation": "Çeviri"
   },
   "progress": {
     "title": "İlerleme",

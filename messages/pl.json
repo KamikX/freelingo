@@ -1322,7 +1322,18 @@
     "deleteConfirm": "Usuń",
     "enterToSend": "Enter aby wysłać",
     "continueInVoice": "Kontynuuj głosowo",
-    "memoryUpdated": "Pamięć zaktualizowana"
+    "memoryUpdated": "Pamięć zaktualizowana",
+    "assistanceMode": "Tryb rozmowy",
+    "assistanceNatural": "Naturalna rozmowa",
+    "assistanceWith": "Z asystą",
+    "assistanceOptions": "Pomoc asystenta",
+    "assistanceIpa": "IPA",
+    "assistanceApproximate": "Przybliżona wymowa",
+    "assistanceHowToSay": "Jak to powiedzieć",
+    "assistanceCorrection": "Poprawka",
+    "assistanceMixed": "Naturalne zdanie",
+    "assistanceWhy": "Dlaczego",
+    "assistanceReplyTranslation": "Tłumaczenie"
   },
   "progress": {
     "title": "Postępy",

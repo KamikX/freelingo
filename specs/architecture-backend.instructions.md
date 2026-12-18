@@ -120,6 +120,15 @@ commit are separate boundaries; a pre-save ownership check is not transactional 
 their persisted attempt ownership and the existing native-help cache. Its bounded generation and
 cache contract lives in `services.instructions.md` (Comprehension review help).
 
+`chat_assistance.py` owns streaming separation and validation for assisted written chat. The chat
+router passes the requested strict boolean toggles to both the ordinary and tool-free tutor prompts,
+uses the same LLM stream without additional calls, emits only visible reply tokens while buffering
+only a possible delimiter prefix, validates the JSON appendix with Pydantic, filters unrequested aid
+fields, and discards pending splitter state on `response_reset`. Invalid or missing appendices keep
+the visible reply without assistance. Optional help is stored in the assistant `ChatHistory.assistance`
+JSON column while `content` remains the main reply used by later prompt context, TTS, and voice.
+Memory events, quotas, rewards, and history sharing remain on the existing single assistant-turn path.
+
 Grammar Practice has dedicated models, schemas, router, service, and prompts. Its library is owned
 by `UserLanguage`; sessions own immutable source context and retain plan provenance. PostgreSQL
 request/admission records serialize a separate global quota, surviving learning-data deletion.

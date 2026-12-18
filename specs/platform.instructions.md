@@ -344,6 +344,54 @@ passed to word lookup and when continuing in voice. Text-only voice transcripts 
 history; continuing them by text uses the written-chat prompt for new replies. Continuing in voice
 creates a separate voice conversation with the existing plain-text prompt and pipeline.
 
+### Assisted written chat
+
+Written chat supports natural and assisted conversation modes, selectable before each sent message.
+Natural conversation is the default and preserves the existing prompt, selective corrections,
+streaming, and presentation. Assisted conversation uses the same LLM generation to add automatic
+help based on the learner's input language while keeping the target language and CEFR context:
+
+- Native-language input preserves the original message, shows a natural target-language translation,
+  and responds to its meaning without marking native-language use as an error.
+- Target-language input with a real error shows the corrected sentence and a short native-language
+  explanation. Correct input omits correction and empty sections; valid regional variants are not
+  errors.
+- Mixed-language or mixed-script input offers a complete natural target-language sentence with a
+  short explanation of the useful change and may normalize a recognizable phonetic transcription;
+  ambiguous short input does not invent an error.
+- Lingu replies in the target language at the student's CEFR level. Any follow-up question appears
+  in both the reply and its translation, and a farewell does not force a question. The complete
+  native-language reply translation is always part of assisted mode, even when both pronunciation
+  aids are disabled.
+- Independent `IPA` and `Approximate pronunciation` aids apply to the learner sentence (or the
+  original sentence for correct input without repetition) and to the entire Lingu reply. They are
+  orientation-only; accuracy is not enforced.
+
+The client sends only the optional assistance object with strict booleans `ipa` and
+`approximate_pronunciation`; an omitted or null object selects natural mode, while an object enables
+assistance even when both values are false. The client never sends languages or prompt instructions.
+The backend derives the native language from the profile, and target language and CEFR level from the
+existing conversation/plan context. The model writes the visible reply first, then the fixed
+`<<<ASSISTANCE>>>` delimiter on its own line and one JSON appendix containing `learner` and `reply`
+objects. The backend streams only visible reply tokens, holding only a possible delimiter prefix that
+may be split across chunks, then parses and validates the appendix through Pydantic without judging
+phonetic accuracy. Disabled aid fields are discarded. A missing or invalid appendix keeps the
+readable reply without assistance and does not repeat the LLM call; an appendix without a visible
+reply is not a successful turn. `response_reset` discards any partial delimiter and appendix. Natural
+mode never interprets the delimiter. Memory updates, error handling, quotas, persistence, and rewards
+remain on the single existing assistant turn path.
+
+The UI keeps natural mode as default. The first time assistance is enabled both aids start enabled;
+the last aid combination is retained when returning temporarily to natural mode, and account or
+target-language changes reset the defaults. Choices apply from the next sent message and are locked
+while generating; they are page-local rather than profile settings. Assistance is stored separately
+in the assistant message's optional `assistance` field while `content` remains only the visible main
+reply. Existing, natural, user, and voice messages have no assistance. The same renderer displays
+live and restored history: learner help first, then the main reply, then the reply's pronunciation
+aids and translation, skipping empty sections. Only the main reply is sent to audio playback, word
+lookup, later prompt context, and voice continuation (where only `role` and `content` are copied).
+History is shown as generated without regeneration or extra quota use.
+
 The chat audio button sends the original text and conversation ID to `/api/tts`. After resolving
 ownership and language, the backend derives spoken text from Markdown while preserving words,
 punctuation and block boundaries. Storage and streaming retain the original response.
@@ -362,8 +410,9 @@ language/session, or unmounting invalidates previous reads. A delayed initial li
 newer user selection. Streaming response presentation remains separate from history loading.
 
 The chat Next.js route preserves SSE streaming. Backend events are JSON frames for conversation ID,
-visible token, memory confirmation, response reset, completion, and errors. `response_reset` requires
-discarding earlier partial assistant text. There is no `[DONE]` text marker.
+visible token, memory confirmation, response reset, optional assistance payload after successful
+storage, completion, and errors. `response_reset` requires discarding earlier partial assistant text
+and any assistance for that turn. There is no `[DONE]` text marker.
 
 Only completed assistant content supports the selected-word flashcard flow.
 

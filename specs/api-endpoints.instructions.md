@@ -503,13 +503,15 @@ Chat endpoints require authentication and maintenance/access policy. Conversatio
 - **GET `/conversations`** — Rate limit: 60/min. Lists user's conversations (text + voice), ordered by `updated_at` desc. Response includes `source` (`chat` or `voice`).
 - **POST `/conversations`** — Rate limit: 60/min. Creates a new conversation.
 - **DELETE `/conversations/{id}`** — Rate limit: 60/min. Deletes a conversation and its messages (CASCADE).
-- **GET `/conversations/{id}/messages`** — Rate limit: 60/min. Returns messages for a conversation.
-- **POST `/api/chat`** — Rate limit: 30/min. Sends a message and streams Lingu's response as SSE. Events can contain `conversation_id`, `token`, `memory_updated`, `response_reset`, `done`, or `error`. `response_reset=true` instructs the client to discard text already emitted for the current assistant turn before consuming a complete no-tools fallback. A confirmed committed memory can emit `memory_updated=true` before a later reset or terminal error. Only non-empty completed responses are persisted as assistant history.
-- **GET `/history`** — Rate limit: 60/min. Returns the authenticated user's chat history.
+- **GET `/conversations/{id}/messages`** — Rate limit: 60/min. Returns messages for a conversation. Each item has `role`, `content`, and optional `assistance` (`null` when absent); assistant `content` is only the visible reply and optional assistance fields with no content are omitted.
+- **POST `/api/chat`** — Rate limit: 30/min. Sends a message and streams Lingu's response as SSE. Body accepts optional `assistance: {ipa: boolean, approximate_pronunciation: boolean}` with both strict booleans required when present; omitted or `null` selects natural mode, and `{false, false}` still enables assisted mode. Events can contain `conversation_id`, `token`, `memory_updated`, `response_reset`, `assistance`, `done`, or `error`. In assisted mode, visible `token` events contain only the main reply; the backend holds a possible split delimiter prefix and after successful persistence emits `assistance` with the validated structured payload before `done`. A missing or invalid appendix keeps the visible reply without assistance; an appendix without visible reply produces an error and is not persisted or completed. `response_reset=true` instructs the client to discard text, partial delimiter/appendix, and assistance already emitted for the current assistant turn before consuming a complete no-tools fallback. Natural mode never interprets the delimiter. A confirmed committed memory can emit `memory_updated=true` before a later reset or terminal error. Only non-empty completed responses are persisted as assistant history.
+- **GET `/history`** — Rate limit: 60/min. Returns the authenticated user's chat history with the same `role`, `content`, and optional `assistance` item shape.
 
 Written assistant responses may contain optional Markdown bold, italics, bullet/numbered lists and
-paragraphs. SSE tokens and persisted/history `content` retain the original text; rendering and spoken
-conversion are separate consumers. Text-only voice history remains compatible.
+paragraphs. SSE tokens and persisted/history `content` retain only the main original reply text;
+optional assisted-chat help is stored separately in `assistance`. Rendering, spoken conversion,
+word lookup, later prompt context, and voice continuation use the main text; text-only voice history
+remains compatible and has no assistance.
 
 ---
 

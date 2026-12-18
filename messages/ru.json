@@ -1322,7 +1322,18 @@
     "deleteConfirm": "Удалить",
     "enterToSend": "Enter для отправки",
     "continueInVoice": "Продолжить голосом",
-    "memoryUpdated": "Память обновлена"
+    "memoryUpdated": "Память обновлена",
+    "assistanceMode": "Режим общения",
+    "assistanceNatural": "Естественный разговор",
+    "assistanceWith": "С помощью",
+    "assistanceOptions": "Подсказки помощи",
+    "assistanceIpa": "МФА",
+    "assistanceApproximate": "Приблизительное произношение",
+    "assistanceHowToSay": "Как сказать",
+    "assistanceCorrection": "Исправление",
+    "assistanceMixed": "Естественное предложение",
+    "assistanceWhy": "Почему",
+    "assistanceReplyTranslation": "Перевод"
   },
   "progress": {
     "title": "Прогресс",

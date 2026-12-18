@@ -1322,7 +1322,18 @@
     "deleteConfirm": "Izbriši",
     "enterToSend": "Enter za slanje",
     "continueInVoice": "Nastavi glasom",
-    "memoryUpdated": "Uspomena je ažurirana"
+    "memoryUpdated": "Uspomena je ažurirana",
+    "assistanceMode": "Način razgovora",
+    "assistanceNatural": "Prirodan razgovor",
+    "assistanceWith": "S pomoći",
+    "assistanceOptions": "Pomoćne stavke",
+    "assistanceIpa": "IPA",
+    "assistanceApproximate": "Približan izgovor",
+    "assistanceHowToSay": "Kako se kaže",
+    "assistanceCorrection": "Ispravak",
+    "assistanceMixed": "Prirodna rečenica",
+    "assistanceWhy": "Zašto",
+    "assistanceReplyTranslation": "Prijevod"
   },
   "progress": {
     "title": "Napredak",

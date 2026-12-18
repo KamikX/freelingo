@@ -262,3 +262,78 @@ async def test_get_other_users_conversation_messages(client, test_user_with_plan
         headers=headers_other,
     )
     assert response.status_code == 404
+
+
+@pytest.mark.asyncio
+async def test_conversation_messages_include_stored_assistance(
+    client, test_user_with_plan, db_session
+):
+    """Both history endpoints expose optional assistance without changing content."""
+    from app.models.chat_history import ChatHistory
+    from app.models.conversation import Conversation
+
+    user, headers = test_user_with_plan
+    conv = Conversation(
+        user_id=user.id,
+        title="Assisted",
+        study_plan_id=None,
+        target_language="en-US",
+    )
+    db_session.add(conv)
+    await db_session.flush()
+    assistance = {
+        "learner": {
+            "kind": "correction",
+            "text": "I watched a comedy yesterday.",
+            "note": "Slovo „yesterday“ odkazuje na minulosť.",
+        },
+        "reply": {"translation": "Páčilo sa ti to?"},
+    }
+    db_session.add_all(
+        [
+            ChatHistory(
+                user_id=user.id,
+                conversation_id=conv.id,
+                role="user",
+                content="I watch a comedy yesterday.",
+                target_language="en-US",
+                modality="chat",
+            ),
+            ChatHistory(
+                user_id=user.id,
+                conversation_id=conv.id,
+                role="assistant",
+                content="Did you enjoy it?",
+                assistance=assistance,
+                target_language="en-US",
+                modality="chat",
+            ),
+            ChatHistory(
+                user_id=user.id,
+                conversation_id=conv.id,
+                role="assistant",
+                content="Legacy reply",
+                target_language="en-US",
+                modality="chat",
+            ),
+        ]
+    )
+    await db_session.commit()
+
+    by_conversation = await client.get(
+        f"/api/chat/conversations/{conv.id}/messages", headers=headers
+    )
+    assert by_conversation.status_code == 200
+    messages = by_conversation.json()["messages"]
+    assert messages[0]["content"] == "I watch a comedy yesterday."
+    assert messages[0]["assistance"] is None
+    assert messages[1]["content"] == "Did you enjoy it?"
+    assert messages[1]["assistance"] == assistance
+    assert messages[2]["assistance"] is None
+
+    by_history = await client.get("/api/chat/history", headers=headers)
+    assert by_history.status_code == 200
+    history_messages = by_history.json()["messages"]
+    stored = next(m for m in history_messages if m["content"] == "Did you enjoy it?")
+    assert stored["assistance"] == assistance
+    assert next(m for m in history_messages if m["content"] == "Legacy reply")["assistance"] is None

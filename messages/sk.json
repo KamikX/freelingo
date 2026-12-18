@@ -1322,7 +1322,18 @@
     "deleteConfirm": "Vymazať",
     "enterToSend": "Enter odošle správu",
     "continueInVoice": "Pokračovať hlasom",
-    "memoryUpdated": "Pamäť bola aktualizovaná"
+    "memoryUpdated": "Pamäť bola aktualizovaná",
+    "assistanceMode": "Režim konverzácie",
+    "assistanceNatural": "Prirodzená konverzácia",
+    "assistanceWith": "S asistenciou",
+    "assistanceOptions": "Pomôcky asistencie",
+    "assistanceIpa": "IPA",
+    "assistanceApproximate": "Približná výslovnosť",
+    "assistanceHowToSay": "Ako to povedať",
+    "assistanceCorrection": "Oprava",
+    "assistanceMixed": "Prirodzená veta",
+    "assistanceWhy": "Prečo",
+    "assistanceReplyTranslation": "Preklad"
   },
   "progress": {
     "title": "Pokrok",

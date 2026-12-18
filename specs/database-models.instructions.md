@@ -369,7 +369,8 @@ Individual messages within text chat and voice conversations.
 - study_plan_id — Type: integer (nullable); Notes: FK → study_plans (SET NULL), indexed
 - target_language — Type: string (nullable); Notes: Indexed message-language snapshot
 - role — Type: string; Notes: `"user"` or `"assistant"`
-- content — Type: text; Notes: Message body
+- content — Type: text; Notes: Visible message body; for assisted assistant messages, only the main Lingu reply
+- assistance — Type: nullable JSON; Notes: Validated optional assisted-chat help (`learner` and `reply` objects) stored separately from `content`; null for user, natural-mode, legacy, voice, and unavailable-help messages. Revision `0067_chat_assistance` adds the nullable column without changing existing rows.
 - created_at — Type: datetime; Notes: —
 - modality — Type: nullable string(10); Notes: Actual message modality, `chat` or `voice`; null for legacy rows
 - reply_to_id — Type: nullable integer; Notes: Unique FK → chat_history (SET NULL), assistant's learner-message association

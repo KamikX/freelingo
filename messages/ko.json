@@ -1322,7 +1322,18 @@
     "deleteConfirm": "삭제",
     "enterToSend": "Enter 키로 보내세요. 문자를 조합 중이라면 먼저 입력을 확정하세요.",
     "continueInVoice": "음성으로 이어서 대화하기",
-    "memoryUpdated": "기억을 업데이트했습니다"
+    "memoryUpdated": "기억을 업데이트했습니다",
+    "assistanceMode": "대화 모드",
+    "assistanceNatural": "자연스러운 대화",
+    "assistanceWith": "도움받기",
+    "assistanceOptions": "도움 기능",
+    "assistanceIpa": "IPA",
+    "assistanceApproximate": "대략적인 발음",
+    "assistanceHowToSay": "이렇게 말해요",
+    "assistanceCorrection": "교정",
+    "assistanceMixed": "자연스러운 문장",
+    "assistanceWhy": "이유",
+    "assistanceReplyTranslation": "번역"
   },
   "progress": {
     "title": "학습 현황",

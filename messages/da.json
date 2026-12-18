@@ -1322,7 +1322,18 @@
     "deleteConfirm": "Slet",
     "enterToSend": "Tryk Enter for at sende",
     "continueInVoice": "Fortsæt med stemmen",
-    "memoryUpdated": "Hukommelsen er opdateret"
+    "memoryUpdated": "Hukommelsen er opdateret",
+    "assistanceMode": "Samtalstilstand",
+    "assistanceNatural": "Naturlig samtale",
+    "assistanceWith": "Med hjælp",
+    "assistanceOptions": "Hjælpeværktøjer",
+    "assistanceIpa": "IPA",
+    "assistanceApproximate": "Omtrentlig udtale",
+    "assistanceHowToSay": "Sådan siger man",
+    "assistanceCorrection": "Rettelse",
+    "assistanceMixed": "Naturlig sætning",
+    "assistanceWhy": "Hvorfor",
+    "assistanceReplyTranslation": "Oversættelse"
   },
   "progress": {
     "title": "Fremskridt",
