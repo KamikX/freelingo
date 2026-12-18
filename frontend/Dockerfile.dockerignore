@@ -1,0 +1,9 @@
+*
+!frontend/
+!frontend/**
+!messages/
+!messages/**
+**/.env*
+**/.DS_Store
+frontend/node_modules
+frontend/.next
