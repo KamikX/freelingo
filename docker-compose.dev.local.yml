@@ -1,0 +1,164 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: freelingo-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - ${DATA_PATH}/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: freelingo-redis
+    restart: unless-stopped
+    command: redis-server --requirepass ${REDIS_PASSWORD}
+    volumes:
+      - ${DATA_PATH}/redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "--pass", "${REDIS_PASSWORD}", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    container_name: freelingo-backend
+    restart: unless-stopped
+    command: >
+      sh -c "cd /tmp && PYTHONPATH=/app alembic -c /app/alembic.ini upgrade head && cd /app && uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
+    volumes:
+      - ./backend:/app
+      - ${DATA_PATH}/avatars:/app/avatars
+      - ${DATA_PATH}/audio:${AUDIO_STORAGE_PATH:-/data/audio}
+      - ${DATA_PATH}/tts_previews:/app/tts_previews
+    ports:
+      - "127.0.0.1:${BACKEND_HOST_PORT:-8000}:8000"
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
+      SECRET_KEY: ${SECRET_KEY}
+      ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-15}
+      REFRESH_TOKEN_EXPIRE_DAYS: ${REFRESH_TOKEN_EXPIRE_DAYS:-30}
+      RATE_LIMIT_ENABLED: ${RATE_LIMIT_ENABLED:-true}
+      AUDIO_STORAGE_PATH: ${AUDIO_STORAGE_PATH:-/data/audio}
+      LLM_PROVIDER: ${LLM_PROVIDER:-ollama}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL}
+      OLLAMA_MODEL: ${OLLAMA_MODEL}
+      EXERCISE_GENERATION_TIMEOUT_SECONDS: ${EXERCISE_GENERATION_TIMEOUT_SECONDS:-600}
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.openai.com/v1}
+      OPENAI_MODEL: ${OPENAI_MODEL}
+      OPENAI_REASONING_EFFORT: ${OPENAI_REASONING_EFFORT:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL}
+      ANTHROPIC_MAX_TOKENS: ${ANTHROPIC_MAX_TOKENS:-8192}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY}
+      DEEPSEEK_MODEL: ${DEEPSEEK_MODEL}
+      TTS_PROVIDER: ${TTS_PROVIDER:-local}
+      TTS_BASE_URL: ${TTS_BASE_URL:-http://kokoro:8880}
+      LOCAL_TTS_MODEL: ${LOCAL_TTS_MODEL:-kokoro}
+      LOCAL_TTS_FORMAT: ${LOCAL_TTS_FORMAT:-mp3}
+      TTS_VOICE: ${TTS_VOICE:-af_heart}
+      OPENAI_TTS_MODEL: ${OPENAI_TTS_MODEL:-gpt-realtime-2.1-mini}
+      OPENAI_TTS_VOICE: ${OPENAI_TTS_VOICE:-female}
+      OPENAI_TTS_FEMALE_VOICE: ${OPENAI_TTS_FEMALE_VOICE:-marin}
+      OPENAI_TTS_MALE_VOICE: ${OPENAI_TTS_MALE_VOICE:-cedar}
+      OPENAI_TTS_SPEED: ${OPENAI_TTS_SPEED:-1.0}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_TTS_MODEL: ${GEMINI_TTS_MODEL:-gemini-3.8-flash-tts}
+      GEMINI_TTS_VOICE: ${GEMINI_TTS_VOICE:-female}
+      GEMINI_TTS_FEMALE_VOICE: ${GEMINI_TTS_FEMALE_VOICE:-Sulafat}
+      GEMINI_TTS_MALE_VOICE: ${GEMINI_TTS_MALE_VOICE:-Achird}
+      GEMINI_TTS_TIMEOUT_SECONDS: ${GEMINI_TTS_TIMEOUT_SECONDS:-50}
+      STT_PROVIDER: ${STT_PROVIDER:-local}
+      STT_BASE_URL: ${STT_BASE_URL:-http://whisper:9000}
+      LOCAL_STT_MODEL: ${LOCAL_STT_MODEL:-}
+      OPENAI_STT_MODEL: ${OPENAI_STT_MODEL:-gpt-transcribe}
+      CORS_ORIGINS: ${CORS_ORIGINS:-["http://localhost:3000"]}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      ALLOW_REGISTRATION: ${ALLOW_REGISTRATION:-true}
+      FIRST_USER_IS_ADMIN: ${FIRST_USER_IS_ADMIN:-true}
+      BLOCKED_EMAIL_DOMAINS: ${BLOCKED_EMAIL_DOMAINS:-[]}
+      AVAILABLE_TARGET_LANGUAGES: ${AVAILABLE_TARGET_LANGUAGES:-["en-US","en-GB"]}
+      EMAIL_ENABLED: ${EMAIL_ENABLED:-false}
+      CONTACT_EMAIL: ${CONTACT_EMAIL:-}
+      SMTP_HOST: ${SMTP_HOST:-localhost}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-noreply@freelingo.app}
+      SMTP_TLS: ${SMTP_TLS:-true}
+      SMTP_SSL: ${SMTP_SSL:-false}
+      APP_BASE_URL: ${APP_BASE_URL:-http://localhost:3000}
+      NEXT_PUBLIC_UMAMI_SCRIPT_URL: ${NEXT_PUBLIC_UMAMI_SCRIPT_URL:-}
+      NEXT_PUBLIC_UMAMI_WEBSITE_ID: ${NEXT_PUBLIC_UMAMI_WEBSITE_ID:-}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      UVICORN_WORKERS: ${UVICORN_WORKERS:-4}
+      DEFAULT_CONVERSATION_MAX_DURATION: ${DEFAULT_CONVERSATION_MAX_DURATION:-1800}
+      DEFAULT_CONVERSATION_INACTIVITY_TIMEOUT: ${DEFAULT_CONVERSATION_INACTIVITY_TIMEOUT:-180}
+      DEFAULT_CONVERSATION_WEEKLY_SESSIONS: ${DEFAULT_CONVERSATION_WEEKLY_SESSIONS:-0}
+      DEFAULT_CONVERSATION_DAILY_MINUTES: ${DEFAULT_CONVERSATION_DAILY_MINUTES:-30}
+      DEFAULT_CONVERSATION_WEEKLY_MINUTES: ${DEFAULT_CONVERSATION_WEEKLY_MINUTES:-60}
+      DEFAULT_MONTHLY_TOKENS_LIMIT: ${DEFAULT_MONTHLY_TOKENS_LIMIT:-1000000}
+      ASSESSMENT_VOICE_TRIAL_DURATION_SECONDS: ${ASSESSMENT_VOICE_TRIAL_DURATION_SECONDS:-300}
+      FREEMIUM_CHAT_DAILY_MESSAGES: ${FREEMIUM_CHAT_DAILY_MESSAGES:-5}
+      FREEMIUM_LESSONS_DAILY: ${FREEMIUM_LESSONS_DAILY:-1}
+      FREEMIUM_LISTENING_WEEKLY: ${FREEMIUM_LISTENING_WEEKLY:-1}
+      FREEMIUM_READING_WEEKLY: ${FREEMIUM_READING_WEEKLY:-1}
+      FREEMIUM_GAMES_DAILY: ${FREEMIUM_GAMES_DAILY:-1}
+      FREEMIUM_GRAMMAR_PRACTICE_DAILY: ${FREEMIUM_GRAMMAR_PRACTICE_DAILY:-1}
+      FREEMIUM_SITUATIONS_WEEKLY: ${FREEMIUM_SITUATIONS_WEEKLY:-1}
+      FREEMIUM_VOICE_WEEKLY_MINUTES: ${FREEMIUM_VOICE_WEEKLY_MINUTES:-3}
+      FREEMIUM_TRIAL_ENABLED: ${FREEMIUM_TRIAL_ENABLED:-true}
+      FREEMIUM_TRIAL_DAYS: ${FREEMIUM_TRIAL_DAYS:-3}
+      STRIPE_ENABLED: ${STRIPE_ENABLED:-false}
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+      STRIPE_PRICE_MONTHLY: ${STRIPE_PRICE_MONTHLY:-}
+      STRIPE_PRICE_YEARLY: ${STRIPE_PRICE_YEARLY:-}
+      STRIPE_TRIAL_DAYS: ${STRIPE_TRIAL_DAYS:-7}
+      STRIPE_BASE_URL: ${STRIPE_BASE_URL:-http://localhost:3000}
+      REVENUECAT_ENABLED: ${REVENUECAT_ENABLED:-false}
+      REVENUECAT_API_KEY: ${REVENUECAT_API_KEY:-}
+      REVENUECAT_WEBHOOK_AUTHORIZATION: ${REVENUECAT_WEBHOOK_AUTHORIZATION:-}
+      REVENUECAT_ENTITLEMENT_ID: ${REVENUECAT_ENTITLEMENT_ID:-premium}
+      REVENUECAT_ENVIRONMENT: ${REVENUECAT_ENVIRONMENT:-PRODUCTION}
+      REVENUECAT_STRIPE_PUBLIC_API_KEY: ${REVENUECAT_STRIPE_PUBLIC_API_KEY:-}
+      PRICE_MONTHLY: ${PRICE_MONTHLY:-9.95}
+      PRICE_YEARLY: ${PRICE_YEARLY:-99.50}
+      TOTAL_PRICE_MONTHLY: ${TOTAL_PRICE_MONTHLY:-9.95}
+      TOTAL_PRICE_YEARLY: ${TOTAL_PRICE_YEARLY:-99.50}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile.dev
+    container_name: freelingo-frontend
+    restart: unless-stopped
+    command: npm run dev
+    volumes:
+      - ./frontend:/app
+      - ./messages:/app/messages
+      - /app/node_modules
+    environment:
+      BACKEND_URL: http://backend:8000
+      NEXT_PUBLIC_API_URL: http://localhost:${BACKEND_HOST_PORT:-8000}
+      NEXT_PUBLIC_UMAMI_SCRIPT_URL: ${NEXT_PUBLIC_UMAMI_SCRIPT_URL:-}
+      NEXT_PUBLIC_UMAMI_WEBSITE_ID: ${NEXT_PUBLIC_UMAMI_WEBSITE_ID:-}
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
